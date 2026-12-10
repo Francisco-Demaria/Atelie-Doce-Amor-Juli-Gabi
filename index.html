@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ateliê Doce Amor · por Juli Gabi | Bolos e doces em Joinville</title>
+    <meta name="description" content="Bolos exclusivos que transbordam amor. Bolos personalizados, naked cakes e mesas de doces em Joinville/SC. Pedidos e orçamentos pelo WhatsApp.">
+    <link rel="icon" href="img/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --rosa: #d9759f;
+            --rosa-forte: #b9507c;
+            --rosa-claro: #f8e6ee;
+            --creme: #fdf8f3;
+            --grafite: #5c5c61;
+            --grafite-escuro: #333338;
+            --texto: #3a3438;
+            --suave: #7b7177;
+            --linha: #eedfe5;
+            --sombra: 0 18px 40px rgba(110, 50, 80, .12);
+            --raio: 22px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--creme); color: var(--texto); font: 400 1rem/1.65 "Nunito Sans", system-ui, sans-serif; }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+        .conteiner { width: min(1120px, 100% - 32px); margin: 0 auto; }
+        .script { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--rosa); }
+        h1, h2, h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-weight: 700; line-height: 1.15; color: var(--grafite-escuro); }
+        .titulo-secao { text-align: center; margin-bottom: 38px; }
+        .titulo-secao .script { display: block; font-size: 2.3rem; line-height: 1; }
+        .titulo-secao h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+        .titulo-secao p { max-width: 560px; margin: 12px auto 0; color: var(--suave); }
+        section { padding: 84px 0; }
+
+        /* Botões */
+        .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 99px; font: 800 .95rem "Nunito Sans", sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+        .botao:hover { transform: translateY(-2px); }
+        .botao-zap { background: var(--rosa); color: #fff; box-shadow: 0 12px 26px rgba(217, 117, 159, .35); }
+        .botao-zap:hover { background: var(--rosa-forte); }
+        .botao-linha { border: 2px solid var(--grafite); background: transparent; color: var(--grafite-escuro); }
+        .botao-linha:hover { background: var(--grafite); color: #fff; }
+
+        /* Topo */
+        .topo { position: sticky; top: 0; z-index: 50; background: rgba(253, 248, 243, .92); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+        .topo.rolou { border-color: var(--linha); }
+        .topo .conteiner { display: flex; align-items: center; gap: 18px; min-height: 76px; }
+        .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .marca img { width: 54px; height: 54px; border-radius: 50%; }
+        .marca span { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.1rem; line-height: 1.05; color: var(--grafite-escuro); }
+        .marca small { display: block; font: 600 .78rem "Nunito Sans", sans-serif; color: var(--rosa-forte); }
+        .menu { display: flex; gap: 26px; margin-left: auto; }
+        .menu a { font-weight: 700; font-size: .92rem; text-decoration: none; color: var(--grafite); }
+        .menu a:hover { color: var(--rosa-forte); }
+        .topo .botao { min-height: 44px; padding: 0 18px; font-size: .88rem; }
+        .menu-botao { display: none; margin-left: auto; width: 46px; height: 46px; border: 0; border-radius: 12px; background: var(--rosa-claro); color: var(--rosa-forte); font-size: 1.2rem; cursor: pointer; }
+
+        /* Abertura */
+        .abertura { padding: 56px 0 90px; overflow: hidden; }
+        .abertura .conteiner { display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
+        .abertura .script { font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; }
+        .abertura h1 { margin: 6px 0 18px; font-size: clamp(2.3rem, 5.4vw, 3.9rem); }
+        .abertura h1 em { font-style: italic; color: var(--rosa-forte); }
+        .abertura p { max-width: 500px; margin: 0 0 28px; font-size: 1.1rem; color: var(--suave); }
+        .abertura-botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+        .selos { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; padding: 0; list-style: none; font-size: .9rem; font-weight: 700; color: var(--grafite); }
+        .selos i { color: var(--rosa); margin-right: 6px; }
+        .abertura-fotos { position: relative; aspect-ratio: 1 / 1.02; }
+        .abertura-fotos img { position: absolute; object-fit: cover; border-radius: var(--raio); box-shadow: var(--sombra); }
+        .abertura-fotos .f1 { inset: 0 18% 14% 0; width: 82%; height: 86%; }
+        .abertura-fotos .f2 { right: 0; bottom: 0; width: 46%; aspect-ratio: 1; border: 6px solid var(--creme); }
+        .abertura-fotos::before { content: ""; position: absolute; top: -26px; right: 6%; width: 120px; height: 120px; border-radius: 50%; background: var(--rosa-claro); z-index: -1; }
+        .abertura-selo { position: absolute; left: -18px; bottom: 40px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; background: #fff; box-shadow: var(--sombra); font-weight: 800; font-size: .88rem; }
+        .abertura-selo i { color: var(--rosa); font-size: 1.3rem; }
+
+        /* Faixa */
+        .faixa { padding: 22px 0; background: var(--grafite); color: #fff; }
+        .faixa ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 40px; margin: 0; padding: 0; list-style: none; font-family: "Playfair Display", serif; font-style: italic; font-size: 1.15rem; }
+        .faixa li::before { content: "♡"; margin-right: 10px; color: #f3b5cf; font-style: normal; }
+
+        /* Bolos */
+        .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .cartao { position: relative; overflow: hidden; margin: 0; border-radius: var(--raio); background: #fff; box-shadow: var(--sombra); cursor: zoom-in; }
+        .cartao img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .5s ease; }
+        .cartao:hover img { transform: scale(1.05); }
+        .cartao figcaption { padding: 16px 18px 18px; }
+        .cartao h3 { font-size: 1.15rem; }
+        .cartao p { margin: 4px 0 0; color: var(--suave); font-size: .9rem; }
+        .cartao.alto { grid-row: span 2; }
+        .cartao.alto img { aspect-ratio: auto; height: calc(100% - 82px); min-height: 300px; }
+
+        /* Doces */
+        .doces { background: #fff; }
+        .doces .conteiner { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .doces-fotos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+        .doces-fotos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--raio); box-shadow: var(--sombra); cursor: zoom-in; }
+        .doces-fotos img { aspect-ratio: 3 / 4; }
+        .doces .titulo-secao { text-align: left; margin-bottom: 20px; }
+        .doces .titulo-secao p { margin-left: 0; }
+        .lista-doces { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
+        .lista-doces li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--creme); font-weight: 700; font-size: .93rem; }
+        .lista-doces i { color: var(--rosa); }
+
+        /* Ocasiões */
+        .ocasioes-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .ocasiao { padding: 28px 22px; border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; text-align: center; transition: transform .2s ease, box-shadow .2s ease; }
+        .ocasiao:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+        .ocasiao i { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 50%; background: var(--rosa-claro); color: var(--rosa-forte); font-size: 1.4rem; }
+        .ocasiao h3 { font-size: 1.1rem; }
+        .ocasiao p { margin: 6px 0 0; color: var(--suave); font-size: .9rem; }
+
+        /* Pedido */
+        .pedido { background: linear-gradient(180deg, var(--rosa-claro), var(--creme)); }
+        .pedido .conteiner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+        .passos { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+        .passos li { position: relative; padding: 0 0 0 64px; counter-increment: passo; }
+        .passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--rosa); color: #fff; font: 700 1.2rem "Playfair Display", serif; }
+        .passos h3 { font-size: 1.12rem; }
+        .passos p { margin: 2px 0 0; color: var(--suave); }
+        .pedido .titulo-secao { text-align: left; margin-bottom: 28px; }
+        .formulario { padding: 30px; border-radius: var(--raio); background: #fff; box-shadow: var(--sombra); }
+        .formulario h3 { margin-bottom: 18px; font-size: 1.35rem; }
+        .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .campos .largo { grid-column: 1 / -1; }
+        .campo { display: grid; gap: 6px; font-weight: 700; font-size: .85rem; color: var(--grafite); }
+        .campo input, .campo select, .campo textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--linha); border-radius: 12px; background: var(--creme); color: var(--texto); font: 500 1rem "Nunito Sans", sans-serif; }
+        .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--rosa); background: #fff; box-shadow: 0 0 0 4px rgba(217, 117, 159, .15); }
+        .campo textarea { min-height: 96px; resize: vertical; }
+        .formulario .botao { width: 100%; margin-top: 18px; }
+        .formulario small { display: block; margin-top: 10px; color: var(--suave); text-align: center; }
+
+        /* Contato */
+        .contato { padding: 70px 0; background: var(--grafite-escuro); color: #eee; }
+        .contato .conteiner { display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: center; }
+        .contato img { width: 130px; height: 130px; border-radius: 50%; }
+        .contato h2 { color: #fff; font-size: 1.9rem; }
+        .contato .script { font-size: 2rem; color: #f3b5cf; }
+        .contato p { margin: 8px 0 0; color: #c9c3c7; }
+        .contato-links { display: grid; gap: 12px; }
+        .contato-links a { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 20px; border-radius: 14px; background: rgba(255, 255, 255, .08); font-weight: 700; text-decoration: none; transition: background .2s ease; }
+        .contato-links a:hover { background: rgba(255, 255, 255, .16); }
+        .contato-links i { width: 20px; color: #f3b5cf; font-size: 1.15rem; }
+        .rodape { padding: 22px 0; background: #2a2a2e; color: #9b959a; font-size: .84rem; text-align: center; }
+
+        /* Zap flutuante */
+        .zap-flutuante { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #25d366; color: #fff; font-size: 1.8rem; text-decoration: none; box-shadow: 0 12px 26px rgba(0, 0, 0, .22); transition: transform .2s ease; }
+        .zap-flutuante:hover { transform: scale(1.08); }
+
+        /* Foto ampliada */
+        .ampliada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(30, 20, 26, .88); cursor: zoom-out; }
+        .ampliada[hidden] { display: none; }
+        .ampliada img { max-height: 90vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
+
+        /* Aparecer ao rolar */
+        .surge { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+        .surge.visivel { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .surge { opacity: 1; transform: none; transition: none; }
+            .cartao img, .botao, .ocasiao { transition: none; }
+        }
+
+        @media (max-width: 960px) {
+            .abertura .conteiner, .doces .conteiner, .pedido .conteiner { grid-template-columns: 1fr; gap: 40px; }
+            .abertura-fotos { max-width: 520px; width: 100%; margin: 0 auto; }
+            .galeria { grid-template-columns: repeat(2, 1fr); }
+            .ocasioes-grade { grid-template-columns: repeat(2, 1fr); }
+            .contato .conteiner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+        }
+        @media (max-width: 760px) {
+            .menu-botao { display: grid; place-items: center; }
+            .menu { position: absolute; top: 76px; left: 0; right: 0; display: none; flex-direction: column; gap: 0; padding: 8px 16px 16px; background: var(--creme); border-bottom: 1px solid var(--linha); }
+            .menu.aberto { display: flex; }
+            .menu a { padding: 12px 4px; border-bottom: 1px solid var(--linha); }
+            .topo .botao-zap { display: none; }
+            section { padding: 64px 0; }
+            .abertura { padding-top: 30px; }
+            .abertura-selo { left: 8px; }
+            .galeria { gap: 14px; }
+            .cartao.alto { grid-row: auto; }
+            .cartao.alto img { height: auto; aspect-ratio: 1; min-height: 0; }
+            .cartao figcaption { padding: 12px 14px 14px; }
+            .cartao h3 { font-size: 1rem; }
+            .cartao p { display: none; }
+            .lista-doces { grid-template-columns: 1fr; }
+            .campos { grid-template-columns: 1fr; }
+            .formulario { padding: 22px 18px; }
+        }
+        @media (max-width: 460px) {
+            .ocasioes-grade { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .ocasiao { padding: 20px 12px; }
+            .marca span { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+
+<header class="topo" id="topo">
+    <div class="conteiner">
+        <a href="#inicio" class="marca">
+            <img src="img/logo.webp" alt="Ateliê Doce Amor" width="54" height="54">
+            <span>Ateliê Doce Amor<small>por Juli Gabi</small></span>
+        </a>
+        <button type="button" class="menu-botao" id="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i class="fas fa-bars"></i></button>
+        <nav class="menu" id="menu" aria-label="Menu">
+            <a href="#bolos">Bolos</a>
+            <a href="#doces">Doces</a>
+            <a href="#ocasioes">Ocasiões</a>
+            <a href="#pedido">Como pedir</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <a href="https://wa.me/5547988214552" class="botao botao-zap" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Fazer pedido</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="abertura" id="inicio">
+        <div class="conteiner">
+            <div class="surge">
+                <span class="script">Doce Amor</span>
+                <h1>Bolos exclusivos que <em>transbordam amor</em></h1>
+                <p>Bolos personalizados, naked cakes e docinhos feitos com carinho em Joinville. Um presente em todas as ocasiões.</p>
+                <div class="abertura-botoes">
+                    <a href="#pedido" class="botao botao-zap"><i class="fab fa-whatsapp"></i> Pedir orçamento</a>
+                    <a href="#bolos" class="botao botao-linha">Ver bolos</a>
+                </div>
+                <ul class="selos">
+                    <li><i class="fas fa-heart"></i>Feito sob encomenda</li>
+                    <li><i class="fas fa-location-dot"></i>Joinville | SC</li>
+                    <li><i class="fas fa-cake-candles"></i>Personalizado do seu jeito</li>
+                </ul>
+            </div>
+            <div class="abertura-fotos surge">
+                <img class="f1" src="img/naked-flores.webp" alt="Naked cake com flores e laço de cetim">
+                <img class="f2" src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate com brigadeiros">
+                <span class="abertura-selo"><i class="fas fa-star"></i> Clientes que voltam sempre</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="faixa">
+        <ul>
+            <li>Aniversários</li>
+            <li>Mêsversários</li>
+            <li>Mesas de doces</li>
+            <li>Datas especiais</li>
+        </ul>
+    </div>
+
+    <section id="bolos">
+        <div class="conteiner">
+            <div class="titulo-secao surge">
+                <span class="script">nossos</span>
+                <h2>Bolos que viram lembrança</h2>
+                <p>Cada bolo é pensado para a sua festa: tema, cores, sabor e aquele detalhe que faz todo mundo tirar foto.</p>
+            </div>
+            <div class="galeria">
+                <figure class="cartao surge">
+                    <img src="img/bolo-alice.webp" alt="Bolo de 1 ano decorado com flores em tons de lilás" loading="lazy">
+                    <figcaption><h3>Bolos temáticos</h3><p>Decoração delicada, feita à mão, para o primeiro aninho.</p></figcaption>
+                </figure>
+                <figure class="cartao surge">
+                    <img src="img/naked-morango.webp" alt="Naked cake com morangos e brigadeiros brancos" loading="lazy">
+                    <figcaption><h3>Naked cake de morango</h3><p>Massa fofinha, recheio cremoso e morangos frescos.</p></figcaption>
+                </figure>
+                <figure class="cartao surge">
+                    <img src="img/bolo-beijos.webp" alt="Bolo branco com beijinhos vermelhos e laços" loading="lazy">
+                    <figcaption><h3>Bolos com recado</h3><p>Nome, idade ou uma frase: do jeitinho que você imaginar.</p></figcaption>
+                </figure>
+                <figure class="cartao surge">
+                    <img src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate coberto de brigadeiros" loading="lazy">
+                    <figcaption><h3>Chocolate com brigadeiro</h3><p>Para quem ama chocolate de verdade.</p></figcaption>
+                </figure>
+                <figure class="cartao surge">
+                    <img src="img/naked-flores.webp" alt="Naked cake com topo personalizado e flores naturais" loading="lazy">
+                    <figcaption><h3>Topo personalizado</h3><p>Flores naturais e topo com o nome de quem faz a festa.</p></figcaption>
+                </figure>
+                <figure class="cartao surge">
+                    <img src="img/mesa-alice.webp" alt="Bolo de três andares na mesa da festa" loading="lazy">
+                    <figcaption><h3>Bolos de andares</h3><p>Para festas grandes, combinando com a decoração.</p></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="doces" id="doces">
+        <div class="conteiner">
+            <div class="doces-fotos surge">
+                <img src="img/mesa-doces.webp" alt="Mesa com tortinhas, copinhos e doces de pistache" loading="lazy">
+                <img src="img/copinhos.webp" alt="Copinhos de doce com calda de frutas vermelhas" loading="lazy">
+            </div>
+            <div class="surge">
+                <div class="titulo-secao">
+                    <span class="script">para adoçar a festa</span>
+                    <h2>Docinhos e mesa de doces</h2>
+                    <p>Do bolo aos docinhos, a mesa fica completa e combinando com o tema da festa.</p>
+                </div>
+                <ul class="lista-doces">
+                    <li><i class="fas fa-heart"></i>Copinhos de frutas vermelhas</li>
+                    <li><i class="fas fa-heart"></i>Tortinhas de frutas</li>
+                    <li><i class="fas fa-heart"></i>Doces de pistache</li>
+                    <li><i class="fas fa-heart"></i>Brigadeiros gourmet</li>
+                </ul>
+                <a href="#pedido" class="botao botao-zap"><i class="fab fa-whatsapp"></i> Montar minha mesa</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="ocasioes">
+        <div class="conteiner">
+            <div class="titulo-secao surge">
+                <span class="script">presente em</span>
+                <h2>Todas as ocasiões</h2>
+            </div>
+            <div class="ocasioes-grade">
+                <div class="ocasiao surge"><i class="fas fa-cake-candles"></i><h3>Aniversário</h3><p>Do primeiro aninho às bodas.</p></div>
+                <div class="ocasiao surge"><i class="fas fa-baby"></i><h3>Mêsversário</h3><p>Para comemorar cada mês.</p></div>
+                <div class="ocasiao surge"><i class="fas fa-egg"></i><h3>Páscoa</h3><p>Cardápio especial na época.</p></div>
+                <div class="ocasiao surge"><i class="fas fa-gift"></i><h3>Dia das Mães</h3><p>Um presente que é puro carinho.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pedido" id="pedido">
+        <div class="conteiner">
+            <div class="surge">
+                <div class="titulo-secao">
+                    <span class="script">é simples</span>
+                    <h2>Como fazer seu pedido</h2>
+                </div>
+                <ol class="passos">
+                    <li><h3>Conte sobre a festa</h3><p>Data, quantas pessoas, tema e o que você quer: bolo, docinhos ou os dois.</p></li>
+                    <li><h3>Receba o orçamento</h3><p>A Juli responde pelo WhatsApp com sugestões de sabores e o valor.</p></li>
+                    <li><h3>Confirme e aproveite</h3><p>É só confirmar e combinar os detalhes da entrega. O resto é com a gente!</p></li>
+                </ol>
+            </div>
+            <form class="formulario surge" id="form-pedido">
+                <h3>Peça seu orçamento</h3>
+                <div class="campos">
+                    <label class="campo">Seu nome<input type="text" name="nome" required maxlength="60" autocomplete="name"></label>
+                    <label class="campo">Ocasião
+                        <select name="ocasiao">
+                            <option>Aniversário</option>
+                            <option>Mêsversário</option>
+                            <option>Casamento / noivado</option>
+                            <option>Chá de bebê / revelação</option>
+                            <option>Páscoa</option>
+                            <option>Dia das Mães</option>
+                            <option>Outra</option>
+                        </select>
+                    </label>
+                    <label class="campo">Data da festa<input type="date" name="data"></label>
+                    <label class="campo">Quantas pessoas?<input type="number" name="pessoas" min="1" max="999" inputmode="numeric"></label>
+                    <label class="campo largo">O que você quer?
+                        <select name="tipo">
+                            <option>Bolo</option>
+                            <option>Docinhos</option>
+                            <option>Bolo e docinhos</option>
+                        </select>
+                    </label>
+                    <label class="campo largo">Tema, sabores ou ideias<textarea name="detalhes" maxlength="600" placeholder="Ex.: tema jardim em tons de lilás, nome Alice, 1 aninho"></textarea></label>
+                </div>
+                <button type="submit" class="botao botao-zap"><i class="fab fa-whatsapp"></i> Enviar pelo WhatsApp</button>
+                <small>Abre o WhatsApp com a mensagem pronta. Nada fica salvo aqui.</small>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<section class="contato" id="contato">
+    <div class="conteiner">
+        <img src="img/logo.webp" alt="Ateliê Doce Amor por Juli Gabi" width="130" height="130" loading="lazy">
+        <div>
+            <span class="script">vamos conversar?</span>
+            <h2>Ateliê Doce Amor</h2>
+            <p>Bom Retiro, Joinville | SC · Pedidos e orçamentos pelo WhatsApp.</p>
+        </div>
+        <div class="contato-links">
+            <a href="https://wa.me/5547988214552" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> (47) 98821-4552</a>
+            <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> @ateliedoceamorjuligabi</a>
+        </div>
+    </div>
+</section>
+
+<footer class="rodape">
+    © 2026 Ateliê Doce Amor · por Juli Gabi · Joinville/SC
+</footer>
+
+<a href="https://wa.me/5547988214552" class="zap-flutuante" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<div class="ampliada" id="ampliada" hidden><img src="" alt=""></div>
+
+<script>
+(() => {
+    const WHATS = "5547988214552";
+
+    // Menu do celular
+    const botao = document.getElementById("menu-botao");
+    const menu = document.getElementById("menu");
+    botao.addEventListener("click", () => {
+        const aberto = menu.classList.toggle("aberto");
+        botao.setAttribute("aria-expanded", String(aberto));
+    });
+    menu.addEventListener("click", evento => {
+        if (evento.target.closest("a")) { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
+    });
+
+    // Linha embaixo do topo ao rolar
+    const topo = document.getElementById("topo");
+    addEventListener("scroll", () => topo.classList.toggle("rolou", scrollY > 10), { passive: true });
+
+    // Aparecer ao rolar
+    const surgir = new IntersectionObserver(entradas => entradas.forEach(entrada => {
+        if (entrada.isIntersecting) { entrada.target.classList.add("visivel"); surgir.unobserve(entrada.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll(".surge").forEach(el => surgir.observe(el));
+
+    // Foto ampliada
+    const ampliada = document.getElementById("ampliada");
+    const fotoAmpliada = ampliada.querySelector("img");
+    document.querySelectorAll(".cartao img, .doces-fotos img").forEach(img => img.addEventListener("click", () => {
+        fotoAmpliada.src = img.src;
+        fotoAmpliada.alt = img.alt;
+        ampliada.hidden = false;
+    }));
+    ampliada.addEventListener("click", () => { ampliada.hidden = true; });
+    addEventListener("keydown", evento => { if (evento.key === "Escape") ampliada.hidden = true; });
+
+    // Pedido pronto para o WhatsApp
+    document.getElementById("form-pedido").addEventListener("submit", evento => {
+        evento.preventDefault();
+        const dados = new FormData(evento.target);
+        const data = dados.get("data") ? new Date(dados.get("data") + "T12:00").toLocaleDateString("pt-BR") : "";
+        const linhas = [
+            `Olá, Juli! Me chamo ${dados.get("nome").trim()} e queria um orçamento 💗`,
+            `• Ocasião: ${dados.get("ocasiao")}`,
+            `• Pedido: ${dados.get("tipo")}`,
+            data && `• Data da festa: ${data}`,
+            dados.get("pessoas") && `• Pessoas: ${dados.get("pessoas")}`,
+            dados.get("detalhes").trim() && `• Ideias: ${dados.get("detalhes").trim()}`
+        ].filter(Boolean);
+        window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener");
+    });
+})();
+</script>
+
+</body>
+</html>
