@@ -5,7 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ateliê Doce Amor · por Juli Gabi | Bolos e doces em Joinville</title>
     <meta name="description" content="Bolos exclusivos que transbordam amor. Bolos personalizados, naked cakes e mesas de doces em Joinville/SC. Pedidos e orçamentos pelo WhatsApp.">
+    <meta name="theme-color" content="#d9759f">
+    <link rel="canonical" href="https://francisco-demaria.github.io/Atelie-Doce-Amor-Juli-Gabi/">
     <link rel="icon" href="img/logo.webp">
+    <link rel="apple-touch-icon" href="img/logo.webp">
+
+    <!-- Como o link aparece no WhatsApp, Instagram e Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Ateliê Doce Amor">
+    <meta property="og:title" content="Ateliê Doce Amor · por Juli Gabi">
+    <meta property="og:description" content="Bolos exclusivos que transbordam amor. Bolos personalizados, naked cakes e mesas de doces em Joinville/SC.">
+    <meta property="og:url" content="https://francisco-demaria.github.io/Atelie-Doce-Amor-Juli-Gabi/">
+    <meta property="og:image" content="https://francisco-demaria.github.io/Atelie-Doce-Amor-Juli-Gabi/img/naked-flores.webp">
+    <meta property="og:image:alt" content="Naked cake com flores e laço de cetim">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Para o Google entender que é uma confeitaria em Joinville -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "Ateliê Doce Amor · por Juli Gabi",
+        "description": "Bolos personalizados, naked cakes e mesas de doces feitos sob encomenda.",
+        "url": "https://francisco-demaria.github.io/Atelie-Doce-Amor-Juli-Gabi/",
+        "image": "https://francisco-demaria.github.io/Atelie-Doce-Amor-Juli-Gabi/img/naked-flores.webp",
+        "logo": "https://francisco-demaria.github.io/Atelie-Doce-Amor-Juli-Gabi/img/logo.webp",
+        "telephone": "+55 47 98821-4552",
+        "address": { "@type": "PostalAddress", "addressLocality": "Joinville", "addressRegion": "SC", "addressCountry": "BR" },
+        "areaServed": "Joinville",
+        "sameAs": ["https://www.instagram.com/ateliedoceamorjuligabi/"]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -147,14 +178,49 @@
         .contato-links i { width: 20px; color: #f3b5cf; font-size: 1.15rem; }
         .rodape { padding: 22px 0; background: #2a2a2e; color: #9b959a; font-size: .84rem; text-align: center; }
 
+        /* Acessibilidade */
+        .pular { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 16px; border-radius: 10px; background: var(--grafite-escuro); color: #fff; font-weight: 800; text-decoration: none; }
+        .pular:focus { top: 12px; }
+        :focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+        .menu a.ativo { color: var(--rosa-forte); box-shadow: inset 0 -2px 0 var(--rosa); }
+
+        /* Galeria: botão sobre a foto */
+        .cartao button.abrir { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+        .cartao .lupa { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--rosa-forte); opacity: 0; transform: scale(.8); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+        .cartao:hover .lupa, .cartao:focus-within .lupa { opacity: 1; transform: none; }
+        .doces-fotos button { display: block; padding: 0; border: 0; background: none; border-radius: var(--raio); cursor: zoom-in; }
+
+        /* Instagram */
+        .insta { background: #fff; }
+        .insta-grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 30px; }
+        .insta-grade a { position: relative; overflow: hidden; border-radius: 16px; }
+        .insta-grade img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
+        .insta-grade a::after { content: "\f16d"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(185, 80, 124, .55); color: #fff; font: 400 1.8rem "Font Awesome 6 Brands"; opacity: 0; transition: opacity .25s ease; }
+        .insta-grade a:hover img { transform: scale(1.06); }
+        .insta-grade a:hover::after, .insta-grade a:focus-visible::after { opacity: 1; }
+        .insta .centro { text-align: center; }
+
+        /* Formulário: aviso */
+        .aviso-form { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--rosa-claro); color: var(--rosa-forte); font-weight: 700; font-size: .9rem; text-align: center; }
+        .aviso-form.mostrar { display: block; }
+
         /* Zap flutuante */
         .zap-flutuante { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #25d366; color: #fff; font-size: 1.8rem; text-decoration: none; box-shadow: 0 12px 26px rgba(0, 0, 0, .22); transition: transform .2s ease; }
         .zap-flutuante:hover { transform: scale(1.08); }
 
         /* Foto ampliada */
-        .ampliada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(30, 20, 26, .88); cursor: zoom-out; }
+        .ampliada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px 70px; background: rgba(30, 20, 26, .92); }
         .ampliada[hidden] { display: none; }
-        .ampliada img { max-height: 90vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
+        .ampliada figure { margin: 0; display: grid; justify-items: center; gap: 12px; }
+        .ampliada img { max-width: 100%; max-height: 80vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); touch-action: pan-y; }
+        .ampliada figcaption { color: #f5e9ef; font-family: "Playfair Display", serif; font-size: 1.1rem; text-align: center; }
+        .ampliada figcaption small { display: block; margin-top: 2px; color: #c9b8c1; font: 600 .82rem "Nunito Sans", sans-serif; }
+        .ampliada button { position: absolute; display: grid; place-items: center; width: 50px; height: 50px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-size: 1.3rem; cursor: pointer; }
+        .ampliada button:hover { background: rgba(255, 255, 255, .28); }
+        .ampliada .fechar { top: 16px; right: 16px; }
+        .ampliada .anterior { left: 14px; top: 50%; transform: translateY(-50%); }
+        .ampliada .proxima { right: 14px; top: 50%; transform: translateY(-50%); }
+        body.travado { overflow: hidden; }
 
         /* Aparecer ao rolar */
         .surge { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
@@ -163,7 +229,7 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .surge { opacity: 1; transform: none; transition: none; }
-            .cartao img, .botao, .ocasiao { transition: none; }
+            .cartao img, .botao, .ocasiao, .insta-grade img { transition: none; }
         }
 
         @media (max-width: 960px) {
@@ -172,6 +238,7 @@
             .galeria { grid-template-columns: repeat(2, 1fr); }
             .ocasioes-grade { grid-template-columns: repeat(2, 1fr); }
             .contato .conteiner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+            .insta-grade { grid-template-columns: repeat(3, 1fr); }
         }
         @media (max-width: 760px) {
             .menu-botao { display: grid; place-items: center; }
@@ -191,6 +258,11 @@
             .lista-doces { grid-template-columns: 1fr; }
             .campos { grid-template-columns: 1fr; }
             .formulario { padding: 22px 18px; }
+            .ampliada { padding: 70px 12px 90px; }
+            .ampliada .anterior, .ampliada .proxima { top: auto; bottom: 18px; transform: none; }
+            .ampliada .anterior { left: calc(50% - 62px); }
+            .ampliada .proxima { right: calc(50% - 62px); }
+            .zap-flutuante { width: 54px; height: 54px; font-size: 1.6rem; }
         }
         @media (max-width: 460px) {
             .ocasioes-grade { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -200,6 +272,8 @@
     </style>
 </head>
 <body>
+
+<a class="pular" href="#principal">Pular para o conteúdo</a>
 
 
 <header class="topo" id="topo">
@@ -214,13 +288,14 @@
             <a href="#doces">Doces</a>
             <a href="#ocasioes">Ocasiões</a>
             <a href="#pedido">Como pedir</a>
+            <a href="#instagram">Instagram</a>
             <a href="#contato">Contato</a>
         </nav>
         <a href="https://wa.me/5547988214552" class="botao botao-zap" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Fazer pedido</a>
     </div>
 </header>
 
-<main>
+<main id="principal">
 
     <section class="abertura" id="inicio">
         <div class="conteiner">
@@ -239,8 +314,8 @@
                 </ul>
             </div>
             <div class="abertura-fotos surge">
-                <img class="f1" src="img/naked-flores.webp" alt="Naked cake com flores e laço de cetim">
-                <img class="f2" src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate com brigadeiros">
+                <img class="f1" src="img/naked-flores.webp" alt="Naked cake com flores e laço de cetim" fetchpriority="high">
+                <img class="f2" src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate com brigadeiros" loading="lazy">
                 <span class="abertura-selo"><i class="fas fa-star"></i> Clientes que voltam sempre</span>
             </div>
         </div>
@@ -264,27 +339,27 @@
             </div>
             <div class="galeria">
                 <figure class="cartao surge">
-                    <img src="img/bolo-alice.webp" alt="Bolo de 1 ano decorado com flores em tons de lilás" loading="lazy">
+                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/bolo-alice.webp" alt="Bolo de 1 ano decorado com flores em tons de lilás" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Bolos temáticos</h3><p>Decoração delicada, feita à mão, para o primeiro aninho.</p></figcaption>
                 </figure>
                 <figure class="cartao surge">
-                    <img src="img/naked-morango.webp" alt="Naked cake com morangos e brigadeiros brancos" loading="lazy">
+                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/naked-morango.webp" alt="Naked cake com morangos e brigadeiros brancos" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Naked cake de morango</h3><p>Massa fofinha, recheio cremoso e morangos frescos.</p></figcaption>
                 </figure>
                 <figure class="cartao surge">
-                    <img src="img/bolo-beijos.webp" alt="Bolo branco com beijinhos vermelhos e laços" loading="lazy">
+                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/bolo-beijos.webp" alt="Bolo branco com beijinhos vermelhos e laços" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Bolos com recado</h3><p>Nome, idade ou uma frase: do jeitinho que você imaginar.</p></figcaption>
                 </figure>
                 <figure class="cartao surge">
-                    <img src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate coberto de brigadeiros" loading="lazy">
+                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate coberto de brigadeiros" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Chocolate com brigadeiro</h3><p>Para quem ama chocolate de verdade.</p></figcaption>
                 </figure>
                 <figure class="cartao surge">
-                    <img src="img/naked-flores.webp" alt="Naked cake com topo personalizado e flores naturais" loading="lazy">
+                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/naked-flores.webp" alt="Naked cake com topo personalizado e flores naturais" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Topo personalizado</h3><p>Flores naturais e topo com o nome de quem faz a festa.</p></figcaption>
                 </figure>
                 <figure class="cartao surge">
-                    <img src="img/mesa-alice.webp" alt="Bolo de três andares na mesa da festa" loading="lazy">
+                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/mesa-alice.webp" alt="Bolo de três andares na mesa da festa" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Bolos de andares</h3><p>Para festas grandes, combinando com a decoração.</p></figcaption>
                 </figure>
             </div>
@@ -294,8 +369,8 @@
     <section class="doces" id="doces">
         <div class="conteiner">
             <div class="doces-fotos surge">
-                <img src="img/mesa-doces.webp" alt="Mesa com tortinhas, copinhos e doces de pistache" loading="lazy">
-                <img src="img/copinhos.webp" alt="Copinhos de doce com calda de frutas vermelhas" loading="lazy">
+                <button type="button" aria-label="Ampliar foto da mesa de doces"><img src="img/mesa-doces.webp" alt="Mesa com tortinhas, copinhos e doces de pistache" loading="lazy" data-titulo="Mesa de doces"></button>
+                <button type="button" aria-label="Ampliar foto dos copinhos"><img src="img/copinhos.webp" alt="Copinhos de doce com calda de frutas vermelhas" loading="lazy" data-titulo="Copinhos de frutas vermelhas"></button>
             </div>
             <div class="surge">
                 <div class="titulo-secao">
@@ -369,8 +444,28 @@
                     <label class="campo largo">Tema, sabores ou ideias<textarea name="detalhes" maxlength="600" placeholder="Ex.: tema jardim em tons de lilás, nome Alice, 1 aninho"></textarea></label>
                 </div>
                 <button type="submit" class="botao botao-zap"><i class="fab fa-whatsapp"></i> Enviar pelo WhatsApp</button>
+                <p class="aviso-form" id="aviso-form" role="status"></p>
                 <small>Abre o WhatsApp com a mensagem pronta. Nada fica salvo aqui.</small>
             </form>
+        </div>
+    </section>
+
+    <section class="insta" id="instagram">
+        <div class="conteiner">
+            <div class="titulo-secao surge">
+                <span class="script">tem muito mais</span>
+                <h2>Acompanhe no Instagram</h2>
+                <p>Lá tem mais fotos das encomendas, das mesas de doces e dos bastidores do ateliê.</p>
+            </div>
+            <div class="insta-grade surge">
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/naked-morango.webp" alt="" loading="lazy"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/copinhos.webp" alt="" loading="lazy"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/bolo-beijos.webp" alt="" loading="lazy"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/mesa-doces.webp" alt="" loading="lazy"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/bolo-brigadeiro.webp" alt="" loading="lazy"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/naked-flores.webp" alt="" loading="lazy"></a>
+            </div>
+            <p class="centro surge"><a href="https://www.instagram.com/ateliedoceamorjuligabi/" class="botao botao-linha" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Seguir @ateliedoceamorjuligabi</a></p>
         </div>
     </section>
 
@@ -392,27 +487,43 @@
 </section>
 
 <footer class="rodape">
-    © 2026 Ateliê Doce Amor · por Juli Gabi · Joinville/SC
+    © <span id="ano">2026</span> Ateliê Doce Amor · por Juli Gabi · Joinville/SC
 </footer>
 
 <a href="https://wa.me/5547988214552" class="zap-flutuante" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-<div class="ampliada" id="ampliada" hidden><img src="" alt=""></div>
+<div class="ampliada" id="ampliada" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <figure><img src="" alt=""><figcaption></figcaption></figure>
+    <button type="button" class="fechar" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+    <button type="button" class="anterior" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
+    <button type="button" class="proxima" aria-label="Próxima foto"><i class="fas fa-chevron-right"></i></button>
+</div>
 
 <script>
 (() => {
     const WHATS = "5547988214552";
 
-    // Menu do celular
+    // Menu do celular (fecha ao tocar fora, num link ou no Esc)
     const botao = document.getElementById("menu-botao");
     const menu = document.getElementById("menu");
+    const fecharMenu = () => { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); };
     botao.addEventListener("click", () => {
         const aberto = menu.classList.toggle("aberto");
         botao.setAttribute("aria-expanded", String(aberto));
     });
-    menu.addEventListener("click", evento => {
-        if (evento.target.closest("a")) { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
-    });
+    menu.addEventListener("click", evento => { if (evento.target.closest("a")) fecharMenu(); });
+    document.addEventListener("click", evento => { if (!evento.target.closest("#menu, #menu-botao")) fecharMenu(); });
+
+    // Marca no menu a parte da página que está na tela
+    const links = [...menu.querySelectorAll("a")];
+    const secoes = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const marcar = new IntersectionObserver(entradas => entradas.forEach(entrada => {
+        if (!entrada.isIntersecting) return;
+        links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + entrada.target.id));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    secoes.forEach(secao => marcar.observe(secao));
+
+    document.getElementById("ano").textContent = new Date().getFullYear();
 
     // Linha embaixo do topo ao rolar
     const topo = document.getElementById("topo");
@@ -424,19 +535,77 @@
     }), { threshold: .12 });
     document.querySelectorAll(".surge").forEach(el => surgir.observe(el));
 
-    // Foto ampliada
+    // Foto ampliada: setas, arrastar no celular, Esc fecha
     const ampliada = document.getElementById("ampliada");
     const fotoAmpliada = ampliada.querySelector("img");
-    document.querySelectorAll(".cartao img, .doces-fotos img").forEach(img => img.addEventListener("click", () => {
+    const legenda = ampliada.querySelector("figcaption");
+    const fotos = [...document.querySelectorAll(".cartao img, .doces-fotos img")];
+    let atual = 0;
+    let voltarPara = null;
+
+    const mostrar = n => {
+        atual = (n + fotos.length) % fotos.length;
+        const img = fotos[atual];
+        const titulo = img.dataset.titulo || img.closest("figure")?.querySelector("h3")?.textContent || "";
         fotoAmpliada.src = img.src;
         fotoAmpliada.alt = img.alt;
+        legenda.innerHTML = "";
+        legenda.append(titulo);
+        const contagem = document.createElement("small");
+        contagem.textContent = (atual + 1) + " de " + fotos.length;
+        legenda.append(contagem);
+    };
+    const abrir = n => {
+        voltarPara = document.activeElement;
+        mostrar(n);
         ampliada.hidden = false;
-    }));
-    ampliada.addEventListener("click", () => { ampliada.hidden = true; });
-    addEventListener("keydown", evento => { if (evento.key === "Escape") ampliada.hidden = true; });
+        document.body.classList.add("travado");
+        ampliada.querySelector(".fechar").focus();
+    };
+    const fechar = () => {
+        if (ampliada.hidden) return;
+        ampliada.hidden = true;
+        document.body.classList.remove("travado");
+        if (voltarPara) voltarPara.focus();
+    };
+
+    fotos.forEach((img, n) => (img.closest("button") || img).addEventListener("click", () => abrir(n)));
+    ampliada.querySelector(".fechar").addEventListener("click", fechar);
+    ampliada.querySelector(".anterior").addEventListener("click", () => mostrar(atual - 1));
+    ampliada.querySelector(".proxima").addEventListener("click", () => mostrar(atual + 1));
+    ampliada.addEventListener("click", evento => { if (evento.target === ampliada) fechar(); });
+
+    addEventListener("keydown", evento => {
+        if (evento.key === "Escape") { fechar(); fecharMenu(); }
+        if (ampliada.hidden) return;
+        if (evento.key === "ArrowLeft") mostrar(atual - 1);
+        if (evento.key === "ArrowRight") mostrar(atual + 1);
+        // O foco não sai da foto ampliada
+        if (evento.key === "Tab") {
+            const botoes = [...ampliada.querySelectorAll("button")];
+            const i = botoes.indexOf(document.activeElement);
+            if (evento.shiftKey && i <= 0) { evento.preventDefault(); botoes[botoes.length - 1].focus(); }
+            else if (!evento.shiftKey && i === botoes.length - 1) { evento.preventDefault(); botoes[0].focus(); }
+        }
+    });
+
+    let inicioX = null;
+    fotoAmpliada.addEventListener("touchstart", evento => { inicioX = evento.touches[0].clientX; }, { passive: true });
+    fotoAmpliada.addEventListener("touchend", evento => {
+        if (inicioX === null) return;
+        const andou = evento.changedTouches[0].clientX - inicioX;
+        if (Math.abs(andou) > 40) mostrar(atual + (andou < 0 ? 1 : -1));
+        inicioX = null;
+    });
 
     // Pedido pronto para o WhatsApp
-    document.getElementById("form-pedido").addEventListener("submit", evento => {
+    const formPedido = document.getElementById("form-pedido");
+    const avisoForm = document.getElementById("aviso-form");
+    const campoData = formPedido.querySelector("input[name=data]");
+    const hoje = new Date();
+    campoData.min = new Date(hoje.getTime() - hoje.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    formPedido.addEventListener("submit", evento => {
         evento.preventDefault();
         const dados = new FormData(evento.target);
         const data = dados.get("data") ? new Date(dados.get("data") + "T12:00").toLocaleDateString("pt-BR") : "";
@@ -448,7 +617,13 @@
             dados.get("pessoas") && `• Pessoas: ${dados.get("pessoas")}`,
             dados.get("detalhes").trim() && `• Ideias: ${dados.get("detalhes").trim()}`
         ].filter(Boolean);
-        window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener");
+        const link = `https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join("\n"))}`;
+        // Se o navegador bloquear a janela nova, abre na mesma aba
+        const janela = window.open(link, "_blank");
+        if (janela) janela.opener = null;
+        else location.href = link;
+        avisoForm.textContent = "Pronto! Sua mensagem abriu no WhatsApp. É só tocar em enviar 💗";
+        avisoForm.classList.add("mostrar");
     });
 })();
 </script>
