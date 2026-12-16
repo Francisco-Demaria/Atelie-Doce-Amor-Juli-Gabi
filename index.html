@@ -117,14 +117,12 @@
         /* Bolos */
         .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .cartao { position: relative; overflow: hidden; margin: 0; border-radius: var(--raio); background: #fff; box-shadow: var(--sombra); cursor: zoom-in; }
-        .cartao img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .5s ease; }
+        .cartao img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .5s ease; }
         .cartao:hover img { transform: scale(1.05); }
         .cartao figcaption { padding: 16px 18px 18px; }
         .cartao h3 { font-size: 1.15rem; }
         .cartao p { margin: 4px 0 0; color: var(--suave); font-size: .9rem; }
-        .cartao.alto { grid-row: span 2; }
-        .cartao.alto img { aspect-ratio: auto; height: calc(100% - 82px); min-height: 300px; }
-
+        
         /* Doces */
         .doces { background: #fff; }
         .doces .conteiner { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
@@ -190,11 +188,20 @@
         .cartao:hover .lupa, .cartao:focus-within .lupa { opacity: 1; transform: none; }
         .doces-fotos button { display: block; padding: 0; border: 0; background: none; border-radius: var(--raio); cursor: zoom-in; }
 
+        /* Filtros da galeria */
+        .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -14px 0 28px; }
+        .filtro { min-height: 40px; padding: 0 18px; border: 1.5px solid var(--linha); border-radius: 99px; background: #fff; color: var(--grafite); font: 700 .88rem "Nunito Sans", sans-serif; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+        .filtro:hover { border-color: var(--rosa); }
+        .filtro.ativo { border-color: var(--grafite-escuro); background: var(--grafite-escuro); color: #fff; }
+        .cartao[hidden] { display: none; }
+        .ver-mais { margin: 30px 0 0; text-align: center; }
+        .ver-mais[hidden] { display: none; }
+
         /* Instagram */
         .insta { background: #fff; }
         .insta-grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 30px; }
         .insta-grade a { position: relative; overflow: hidden; border-radius: 16px; }
-        .insta-grade img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
+        .insta-grade img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
         .insta-grade a::after { content: "\f16d"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(185, 80, 124, .55); color: #fff; font: 400 1.8rem "Font Awesome 6 Brands"; opacity: 0; transition: opacity .25s ease; }
         .insta-grade a:hover img { transform: scale(1.06); }
         .insta-grade a:hover::after, .insta-grade a:focus-visible::after { opacity: 1; }
@@ -378,8 +385,8 @@
                 </ul>
             </div>
             <div class="abertura-fotos surge">
-                <img class="f1" src="img/naked-flores.webp" alt="Naked cake com flores e laço de cetim" fetchpriority="high">
-                <img class="f2" src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate com brigadeiros" loading="lazy">
+                <img class="f1" src="img/flores-espatula.webp" alt="Bolo branco com flores rosas feitas na espátula e pérolas douradas" fetchpriority="high">
+                <img class="f2" src="img/naked-laco.webp" alt="Naked cake de morango com laço de cetim" loading="lazy">
                 <span class="abertura-selo"><i class="fas fa-star"></i> Clientes que voltam sempre</span>
             </div>
         </div>
@@ -399,34 +406,69 @@
             <div class="titulo-secao surge">
                 <span class="script">nossos</span>
                 <h2>Bolos que viram lembrança</h2>
-                <p>Cada bolo é pensado para a sua festa: tema, cores, sabor e aquele detalhe que faz todo mundo tirar foto.</p>
+                <p>Delicadeza em cada detalhe: flores, borboletas, laços e o nome de quem faz a festa, tudo feito com carinho.</p>
             </div>
-            <div class="galeria">
-                <figure class="cartao surge">
-                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/bolo-alice.webp" alt="Bolo de 1 ano decorado com flores em tons de lilás" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
-                    <figcaption><h3>Bolos temáticos</h3><p>Decoração delicada, feita à mão, para o primeiro aninho.</p></figcaption>
+            <div class="filtros" role="group" aria-label="Filtrar bolos">
+                <button type="button" class="filtro ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button type="button" class="filtro" data-filtro="flores" aria-pressed="false">Flores</button>
+                <button type="button" class="filtro" data-filtro="naked" aria-pressed="false">Naked e brigadeiros</button>
+                <button type="button" class="filtro" data-filtro="personalizados" aria-pressed="false">Personalizados</button>
+            </div>
+            <div class="galeria" id="galeria">
+                <figure class="cartao surge" data-cat="flores">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Jardim de flores e borboletas"><img src="img/alice-3-andares.webp" alt="Bolo de três andares branco com flores, borboletas e topo com o nome Alice" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Jardim de flores e borboletas</h3><p>Três andares com flores pintadas à mão e topo com o nome.</p></figcaption>
                 </figure>
-                <figure class="cartao surge">
-                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/naked-morango.webp" alt="Naked cake com morangos e brigadeiros brancos" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                <figure class="cartao surge" data-cat="flores">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Flores na espátula"><img src="img/flores-espatula.webp" alt="Bolo branco com flores rosas feitas na espátula e pérolas douradas" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Flores na espátula</h3><p>Pétalas em tons de rosa com pérolas douradas.</p></figcaption>
+                </figure>
+                <figure class="cartao surge" data-cat="naked">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Naked de morango com laço"><img src="img/naked-laco.webp" alt="Naked cake com brigadeiros brancos, morangos e laço de cetim rosa" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Naked de morango com laço</h3><p>Brigadeiros brancos, morangos e laço de cetim.</p></figcaption>
+                </figure>
+                <figure class="cartao surge" data-cat="personalizados">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Rosa com laços pretos"><img src="img/rosa-lacos-pretos.webp" alt="Bolo rosa com corações pretos e laços de cetim pretos" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Rosa com laços pretos</h3><p>Corações e laços de cetim, com acabamento de bicos.</p></figcaption>
+                </figure>
+                <figure class="cartao surge" data-cat="flores">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Flores vermelhas"><img src="img/flores-vermelhas.webp" alt="Bolo branco com flores vermelhas e ramos verdes" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Flores vermelhas</h3><p>Flores, ramos e folhinhas feitos à mão.</p></figcaption>
+                </figure>
+                <figure class="cartao surge" data-cat="personalizados">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Dupla perfeita"><img src="img/dupla-cinza.webp" alt="Dois bolos em tons de cinza e preto com folha de ouro e medalhões com nomes" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Dupla perfeita</h3><p>Tons de cinza, folha de ouro e medalhão com o nome.</p></figcaption>
+                </figure>
+                <figure class="cartao surge" data-cat="flores">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Flores e borboletas"><img src="img/borboletas-hosana.webp" alt="Bolo branco com flores laranja e rosa, borboletas e medalhão verde com nome" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Flores e borboletas</h3><p>Medalhão com o nome e borboletas delicadas.</p></figcaption>
+                </figure>
+                <figure class="cartao surge" data-cat="personalizados">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Happy Birthday floral"><img src="img/happy-birthday.webp" alt="Bolo visto de cima com topo Happy Birthday e flores" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Happy Birthday floral</h3><p>Topo escrito e flores na espátula.</p></figcaption>
+                </figure>
+                <figure class="cartao surge" data-cat="naked">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Naked cake de morango"><img src="img/naked-morango.webp" alt="Naked cake com morangos e brigadeiros brancos" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Naked cake de morango</h3><p>Massa fofinha, recheio cremoso e morangos frescos.</p></figcaption>
                 </figure>
-                <figure class="cartao surge">
-                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/bolo-beijos.webp" alt="Bolo branco com beijinhos vermelhos e laços" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                <figure class="cartao surge" data-cat="personalizados">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Bolos com recado"><img src="img/bolo-beijos.webp" alt="Bolo branco com beijinhos vermelhos e laços" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Bolos com recado</h3><p>Nome, idade ou uma frase: do jeitinho que você imaginar.</p></figcaption>
                 </figure>
-                <figure class="cartao surge">
-                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate coberto de brigadeiros" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
-                    <figcaption><h3>Chocolate com brigadeiro</h3><p>Para quem ama chocolate de verdade.</p></figcaption>
-                </figure>
-                <figure class="cartao surge">
-                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/naked-flores.webp" alt="Naked cake com topo personalizado e flores naturais" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                <figure class="cartao surge" data-cat="naked">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Topo personalizado"><img src="img/naked-flores.webp" alt="Naked cake com topo personalizado e flores naturais" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
                     <figcaption><h3>Topo personalizado</h3><p>Flores naturais e topo com o nome de quem faz a festa.</p></figcaption>
                 </figure>
-                <figure class="cartao surge">
-                    <button type="button" class="abrir" aria-label="Ampliar foto"><img src="img/mesa-alice.webp" alt="Bolo de três andares na mesa da festa" loading="lazy"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
-                    <figcaption><h3>Bolos de andares</h3><p>Para festas grandes, combinando com a decoração.</p></figcaption>
+                <figure class="cartao surge" data-cat="naked">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Chocolate com brigadeiro"><img src="img/bolo-brigadeiro.webp" alt="Bolo de chocolate coberto de brigadeiros" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Chocolate com brigadeiro</h3><p>Para quem ama chocolate de verdade.</p></figcaption>
+                </figure>
+                <figure class="cartao surge" data-cat="flores">
+                    <button type="button" class="abrir" aria-label="Ampliar foto: Detalhe das flores"><img src="img/flores-detalhe.webp" alt="Detalhe de flores vermelhas e ramos verdes na lateral do bolo" loading="lazy" width="900" height="900"><span class="lupa" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span></button>
+                    <figcaption><h3>Detalhe das flores</h3><p>Cada pétala feita com cuidado.</p></figcaption>
                 </figure>
             </div>
+            <p class="ver-mais"><button type="button" class="botao botao-linha" id="ver-mais">Ver mais bolos</button></p>
         </div>
     </section>
 
@@ -572,12 +614,12 @@
                 <p>Lá tem mais fotos das encomendas, das mesas de doces e dos bastidores do ateliê.</p>
             </div>
             <div class="insta-grade surge">
-                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/naked-morango.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/copinhos.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/bolo-beijos.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/mesa-doces.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/bolo-brigadeiro.webp" alt="" loading="lazy"></a>
-                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/naked-flores.webp" alt="" loading="lazy"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/alice-3-andares.webp" alt="" loading="lazy" width="900" height="900"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/rosa-lacos-pretos.webp" alt="" loading="lazy" width="900" height="900"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/flores-vermelhas.webp" alt="" loading="lazy" width="900" height="900"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/naked-laco.webp" alt="" loading="lazy" width="900" height="900"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/dupla-cinza.webp" alt="" loading="lazy" width="900" height="900"></a>
+                <a href="https://www.instagram.com/ateliedoceamorjuligabi/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="img/borboletas-hosana.webp" alt="" loading="lazy" width="900" height="900"></a>
             </div>
             <p class="centro surge"><a href="https://www.instagram.com/ateliedoceamorjuligabi/" class="botao botao-linha" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Seguir @ateliedoceamorjuligabi</a></p>
         </div>
@@ -653,7 +695,11 @@
     const ampliada = document.getElementById("ampliada");
     const fotoAmpliada = ampliada.querySelector("img");
     const legenda = ampliada.querySelector("figcaption");
-    const fotos = [...document.querySelectorAll(".cartao img, .doces-fotos img")];
+    // Fotos que dá para navegar: só as que estão aparecendo na galeria agora
+    let fotos = [];
+    const todasFotos = [...document.querySelectorAll(".cartao img, .doces-fotos img")];
+    const grupoDa = img => img.closest("#galeria, .doces-fotos");
+    const fotosVisiveis = alvo => todasFotos.filter(img => grupoDa(img) === grupoDa(alvo) && !img.closest("[hidden]"));
     let atual = 0;
     let voltarPara = null;
 
@@ -669,7 +715,9 @@
         contagem.textContent = (atual + 1) + " de " + fotos.length;
         legenda.append(contagem);
     };
-    const abrir = n => {
+    const abrir = img => {
+        fotos = fotosVisiveis(img);
+        const n = Math.max(0, fotos.indexOf(img));
         voltarPara = document.activeElement;
         mostrar(n);
         ampliada.hidden = false;
@@ -683,7 +731,38 @@
         if (voltarPara) voltarPara.focus();
     };
 
-    fotos.forEach((img, n) => (img.closest("button") || img).addEventListener("click", () => abrir(n)));
+    todasFotos.forEach(img => (img.closest("button") || img).addEventListener("click", () => abrir(img)));
+
+    // Galeria: filtros e "Ver mais"
+    const cartoes = [...document.querySelectorAll("#galeria .cartao")];
+    const botaoMais = document.getElementById("ver-mais");
+    let filtroAtual = "todos";
+    let tudoAberto = false;
+    // Primeiros bolos sem o "Ver mais": 9 no computador (3 colunas), 8 no celular (2 colunas)
+    const telaEstreita = window.matchMedia("(max-width: 960px)");
+    const marcarExtras = () => cartoes.forEach((c, i) => c.toggleAttribute("data-extra", i >= (telaEstreita.matches ? 8 : 9)));
+    const aplicarFiltro = () => {
+        marcarExtras();
+        cartoes.forEach(c => {
+            const doFiltro = filtroAtual === "todos" || c.dataset.cat === filtroAtual;
+            c.hidden = !doFiltro || (filtroAtual === "todos" && !tudoAberto && c.hasAttribute("data-extra"));
+            if (!c.hidden) c.classList.add("visivel");
+        });
+        botaoMais.parentElement.hidden = filtroAtual !== "todos" || tudoAberto;
+    };
+    document.querySelectorAll(".filtro").forEach(b => b.addEventListener("click", () => {
+        filtroAtual = b.dataset.filtro;
+        document.querySelectorAll(".filtro").forEach(x => { x.classList.toggle("ativo", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+        aplicarFiltro();
+    }));
+    botaoMais.addEventListener("click", () => {
+        tudoAberto = true;
+        aplicarFiltro();
+        const primeiro = cartoes.find(c => c.hasAttribute("data-extra"));
+        if (primeiro) primeiro.querySelector("button").focus();
+    });
+    aplicarFiltro();
+    telaEstreita.addEventListener("change", aplicarFiltro);
     ampliada.querySelector(".fechar").addEventListener("click", fechar);
     ampliada.querySelector(".anterior").addEventListener("click", () => mostrar(atual - 1));
     ampliada.querySelector(".proxima").addEventListener("click", () => mostrar(atual + 1));
