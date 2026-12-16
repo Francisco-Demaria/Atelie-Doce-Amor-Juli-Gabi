@@ -200,6 +200,34 @@
         .insta-grade a:hover::after, .insta-grade a:focus-visible::after { opacity: 1; }
         .insta .centro { text-align: center; }
 
+        /* Monte seu bolo */
+        .monte { grid-column: 1 / -1; margin: 6px 0 0; padding: 18px; border: 1.5px dashed #e7c3d3; border-radius: 18px; background: #fffafc; }
+        .monte[hidden] { display: none; }
+        .monte legend { padding: 0 8px; font: 700 1.05rem "Playfair Display", serif; color: var(--grafite-escuro); }
+        .monte-grade { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
+        .grupo + .grupo { margin-top: 14px; }
+        .grupo > span { display: block; margin-bottom: 7px; font-weight: 700; font-size: .85rem; color: var(--grafite); }
+        .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+        .opcao { position: relative; }
+        .opcao input { position: absolute; opacity: 0; pointer-events: none; }
+        .opcao span { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px; border: 1.5px solid var(--linha); border-radius: 99px; background: #fff; font-weight: 700; font-size: .88rem; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+        .opcao input:checked + span { border-color: var(--rosa); background: var(--rosa-claro); color: var(--rosa-forte); }
+        .opcao input:focus-visible + span { outline: 3px solid var(--rosa); outline-offset: 2px; }
+        .opcao .tam { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--rosa); color: #fff; font-size: .8rem; }
+        .cores { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .cor input { position: absolute; opacity: 0; pointer-events: none; }
+        .cor { position: relative; }
+        .cor span { display: block; width: 36px; height: 36px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--linha); cursor: pointer; }
+        .cor input:checked + span { box-shadow: 0 0 0 3px var(--rosa); }
+        .cor input:focus-visible + span { outline: 3px solid var(--rosa-forte); outline-offset: 3px; }
+        .cor-outra { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .82rem; color: var(--suave); cursor: pointer; }
+        .cor-outra input { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+        .nome-cor { margin-top: 6px; color: var(--suave); font-size: .82rem; }
+        .desenho { position: sticky; top: 96px; padding: 12px; border-radius: 16px; background: linear-gradient(180deg, #fff, var(--rosa-claro)); text-align: center; }
+        .desenho svg { width: 100%; height: auto; }
+        .desenho p { margin: 4px 0 0; color: var(--suave); font-size: .78rem; }
+        .monte .campo input { background: #fff; }
+
         /* Formulário: aviso */
         .aviso-form { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--rosa-claro); color: var(--rosa-forte); font-weight: 700; font-size: .9rem; text-align: center; }
         .aviso-form.mostrar { display: block; }
@@ -257,6 +285,9 @@
             .cartao p { display: none; }
             .lista-doces { grid-template-columns: 1fr; }
             .campos { grid-template-columns: 1fr; }
+            .monte { padding: 14px 12px; }
+            .monte-grade { grid-template-columns: 1fr; }
+            .desenho { position: static; order: -1; max-width: 300px; width: 100%; margin: 0 auto; }
             .formulario { padding: 22px 18px; }
             .ampliada { padding: 70px 12px 90px; }
             .ampliada .anterior, .ampliada .proxima { top: auto; bottom: 18px; transform: none; }
@@ -441,6 +472,43 @@
                             <option>Bolo e docinhos</option>
                         </select>
                     </label>
+                    <fieldset class="monte" id="monte">
+                        <legend>Monte seu bolo</legend>
+                        <div class="monte-grade">
+                            <div>
+                                <div class="grupo" role="radiogroup" aria-label="Tamanho do bolo">
+                                    <span>Tamanho</span>
+                                    <div class="opcoes">
+                                        <label class="opcao"><input type="radio" name="tamanho" value="P"><span><b class="tam">P</b> Pequeno</span></label>
+                                        <label class="opcao"><input type="radio" name="tamanho" value="M" checked><span><b class="tam">M</b> Médio</span></label>
+                                        <label class="opcao"><input type="radio" name="tamanho" value="G"><span><b class="tam">G</b> Grande</span></label>
+                                    </div>
+                                </div>
+                                <div class="grupo" role="radiogroup" aria-label="Cor do bolo">
+                                    <span>Cor do bolo</span>
+                                    <div class="cores" id="cores"></div>
+                                    <div class="nome-cor" id="nome-cor"></div>
+                                </div>
+                                <div class="grupo">
+                                    <span>Decoração (pode marcar várias)</span>
+                                    <div class="opcoes">
+                                        <label class="opcao"><input type="checkbox" name="deco" value="Morangos"><span>🍓 Morangos</span></label>
+                                        <label class="opcao"><input type="checkbox" name="deco" value="Brigadeiros"><span>🍫 Brigadeiros</span></label>
+                                        <label class="opcao"><input type="checkbox" name="deco" value="Flores"><span>🌸 Flores</span></label>
+                                        <label class="opcao"><input type="checkbox" name="deco" value="Laço"><span>🎀 Laço</span></label>
+                                        <label class="opcao"><input type="checkbox" name="deco" value="Topo com nome" id="deco-topo"><span>✨ Topo com nome</span></label>
+                                    </div>
+                                </div>
+                                <div class="grupo">
+                                    <label class="campo">Nome no topo<input type="text" name="nome_topo" maxlength="14" placeholder="Ex.: Alice" autocomplete="off"></label>
+                                </div>
+                            </div>
+                            <div class="desenho" aria-live="polite">
+                                <div id="desenho-bolo"></div>
+                                <p>Desenho só para ter uma ideia 💗<br>A Juli confirma tamanho e detalhes no WhatsApp.</p>
+                            </div>
+                        </div>
+                    </fieldset>
                     <label class="campo largo">Tema, sabores ou ideias<textarea name="detalhes" maxlength="600" placeholder="Ex.: tema jardim em tons de lilás, nome Alice, 1 aninho"></textarea></label>
                 </div>
                 <button type="submit" class="botao botao-zap"><i class="fab fa-whatsapp"></i> Enviar pelo WhatsApp</button>
@@ -599,6 +667,108 @@
     });
 
     // Pedido pronto para o WhatsApp
+    /* ---------- Monte seu bolo: opções e desenho ---------- */
+    const CORES = [
+        ["Branco", "#fbf7f2"], ["Rosa", "#f4b6cc"], ["Lilás", "#cdb6ea"], ["Azul", "#a9cdef"],
+        ["Verde", "#b8dcb8"], ["Amarelo", "#f6dc8b"], ["Vermelho", "#e0626b"], ["Chocolate", "#7a4b35"]
+    ];
+    const formBolo = document.getElementById("form-pedido");
+    const monte = document.getElementById("monte");
+    const caixaCores = document.getElementById("cores");
+    const nomeCor = document.getElementById("nome-cor");
+    const desenho = document.getElementById("desenho-bolo");
+    let corEscolhida = CORES[1];
+
+    caixaCores.innerHTML = CORES.map(([nome, hex], i) =>
+        `<label class="cor" title="${nome}"><input type="radio" name="cor" value="${nome}" data-hex="${hex}"${i === 1 ? " checked" : ""} aria-label="${nome}"><span style="background:${hex}"></span></label>`
+    ).join("") + `<label class="cor-outra" title="Escolher outra cor"><input type="color" id="cor-outra" value="#f6a5c0" aria-label="Outra cor"> outra</label>`;
+
+    // Clareia (+) ou escurece (−) uma cor
+    const tom = (hex, quanto) => {
+        const n = parseInt(hex.slice(1), 16);
+        const canal = v => Math.max(0, Math.min(255, Math.round(quanto > 0 ? v + (255 - v) * quanto : v * (1 + quanto))));
+        return "#" + [n >> 16, (n >> 8) & 255, n & 255].map(v => canal(v).toString(16).padStart(2, "0")).join("");
+    };
+    const escapar = texto => texto.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    const desenhar = () => {
+        const tamanho = formBolo.tamanho.value || "M";
+        const cor = corEscolhida[1];
+        const decos = [...formBolo.querySelectorAll("input[name=deco]:checked")].map(c => c.value);
+        const nomeTopo = formBolo.nome_topo.value.trim();
+
+        // Andares de baixo para cima: [largura, altura]
+        const andares = { P: [[130, 70]], M: [[170, 88]], G: [[190, 80], [132, 66]] }[tamanho];
+        const cx = 150;
+        let base = 232;
+        let svg = `<ellipse cx="${cx}" cy="${base + 8}" rx="118" ry="16" fill="#e9dde3"/><ellipse cx="${cx}" cy="${base + 4}" rx="110" ry="13" fill="#fff" stroke="#e5d3dc"/>`;
+        let topo = null;
+
+        andares.forEach(([w, h], n) => {
+            const x = cx - w / 2;
+            const y = base - h;
+            const ry = w * 0.1;
+            svg += `<path d="M${x} ${y} v${h} a${w / 2} ${ry} 0 0 0 ${w} 0 v-${h}" fill="${cor}" stroke="${tom(cor, -0.18)}" stroke-width="1.5"/>`;
+            // Cobertura escorrendo
+            const pingos = Math.round(w / 22);
+            let gota = `M${x} ${y}`;
+            for (let i = 0; i < pingos; i++) {
+                const px = x + (w / pingos) * (i + 0.5);
+                const fundo = y + 14 + ((i * 37) % 3) * 6;
+                gota += ` L${px - 7} ${y + 6} Q${px - 7} ${fundo} ${px} ${fundo} Q${px + 7} ${fundo} ${px + 7} ${y + 6}`;
+            }
+            svg += `<path d="${gota} L${x + w} ${y} Z" fill="${tom(cor, 0.45)}"/>`;
+            svg += `<ellipse cx="${cx}" cy="${y}" rx="${w / 2}" ry="${ry}" fill="${tom(cor, 0.55)}" stroke="${tom(cor, -0.12)}" stroke-width="1.2"/>`;
+            if (decos.includes("Laço")) {
+                const fy = y + h * 0.62;
+                svg += `<path d="M${x} ${fy} a${w / 2} ${ry} 0 0 0 ${w} 0 v12 a${w / 2} ${ry} 0 0 1 -${w} 0 Z" fill="#f7c6d9" stroke="#e39ab8"/>`;
+                if (n === 0) svg += `<g fill="#f2a7c4" stroke="#d9759f" stroke-width="1.2"><path d="M${cx} ${fy + ry + 6} l-22 -12 v24 Z"/><path d="M${cx} ${fy + ry + 6} l22 -12 v24 Z"/></g><circle cx="${cx}" cy="${fy + ry + 6}" r="5" fill="#d9759f"/>`;
+            }
+            topo = { y, w, ry };
+            base = y;
+        });
+
+        // Enfeites em cima do último andar
+        const enfeites = [];
+        if (decos.includes("Morangos")) enfeites.push("m");
+        if (decos.includes("Brigadeiros")) enfeites.push("b");
+        if (decos.includes("Flores")) enfeites.push("f");
+        const lugares = 7;
+        for (let i = 0; i < lugares && enfeites.length; i++) {
+            const tipo = enfeites[i % enfeites.length];
+            const ang = Math.PI * (i / (lugares - 1));
+            const ex = cx - Math.cos(ang) * (topo.w / 2 - 14);
+            const ey = topo.y - Math.sin(ang) * (topo.ry - 4) + 2;
+            if (tipo === "m") svg += `<path d="M${ex} ${ey - 11} q9 2 7 10 q-3 7 -7 9 q-4 -2 -7 -9 q-2 -8 7 -10 Z" fill="#e24a5a"/><path d="M${ex - 5} ${ey - 11} l5 -4 l5 4 Z" fill="#4caf50"/>`;
+            if (tipo === "b") svg += `<circle cx="${ex}" cy="${ey - 4}" r="8" fill="#5a3426"/><g fill="#a5634a"><circle cx="${ex - 3}" cy="${ey - 7}" r="1.2"/><circle cx="${ex + 3}" cy="${ey - 5}" r="1.2"/><circle cx="${ex}" cy="${ey - 1}" r="1.2"/></g>`;
+            if (tipo === "f") svg += `<g fill="#f7a8c4">${[0, 72, 144, 216, 288].map(a => `<circle cx="${ex + Math.cos(a * Math.PI / 180) * 6}" cy="${ey - 5 + Math.sin(a * Math.PI / 180) * 6}" r="5"/>`).join("")}</g><circle cx="${ex}" cy="${ey - 5}" r="3.5" fill="#f6d36b"/>`;
+        }
+
+        if (decos.includes("Topo com nome")) {
+            const texto = escapar(nomeTopo || "Seu nome");
+            const ty = topo.y - 58;
+            svg += `<g stroke="#c9a24a" stroke-width="2"><line x1="${cx - 30}" y1="${ty + 18}" x2="${cx - 30}" y2="${topo.y}"/><line x1="${cx + 30}" y1="${ty + 18}" x2="${cx + 30}" y2="${topo.y}"/></g>`;
+            svg += `<text x="${cx}" y="${ty + 14}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="34" fill="#c9a24a">${texto}</text>`;
+        }
+
+        desenho.innerHTML = `<svg viewBox="0 0 300 260" role="img" aria-label="Desenho do bolo ${tamanho}, cor ${escapar(corEscolhida[0])}${decos.length ? ", com " + escapar(decos.join(", ")).toLowerCase() : ""}">${svg}</svg>`;
+        nomeCor.textContent = "Cor: " + corEscolhida[0];
+    };
+
+    formBolo.addEventListener("input", evento => {
+        const alvo = evento.target;
+        if (alvo.name === "cor") corEscolhida = [alvo.value, alvo.dataset.hex];
+        if (alvo.id === "cor-outra") {
+            corEscolhida = ["outra (" + alvo.value + ")", alvo.value];
+            formBolo.querySelectorAll("input[name=cor]").forEach(c => { c.checked = false; });
+        }
+        // Escreveu o nome: marca "Topo com nome" sozinho
+        if (alvo.name === "nome_topo" && alvo.value.trim()) document.getElementById("deco-topo").checked = true;
+        if (alvo.name === "tipo") monte.hidden = alvo.value === "Docinhos";
+        desenhar();
+    });
+    desenhar();
+
     const formPedido = document.getElementById("form-pedido");
     const avisoForm = document.getElementById("aviso-form");
     const campoData = formPedido.querySelector("input[name=data]");
@@ -615,6 +785,12 @@
             `• Pedido: ${dados.get("tipo")}`,
             data && `• Data da festa: ${data}`,
             dados.get("pessoas") && `• Pessoas: ${dados.get("pessoas")}`,
+            ...(monte.hidden ? [] : [
+                `• Tamanho do bolo: ${{ P: "P (pequeno)", M: "M (médio)", G: "G (grande)" }[dados.get("tamanho")] || "a combinar"}`,
+                `• Cor do bolo: ${corEscolhida[0]}`,
+                dados.getAll("deco").length && `• Decoração: ${dados.getAll("deco").join(", ")}`,
+                dados.get("nome_topo").trim() && `• Nome no topo: ${dados.get("nome_topo").trim()}`
+            ]),
             dados.get("detalhes").trim() && `• Ideias: ${dados.get("detalhes").trim()}`
         ].filter(Boolean);
         const link = `https://wa.me/${WHATS}?text=${encodeURIComponent(linhas.join("\n"))}`;
