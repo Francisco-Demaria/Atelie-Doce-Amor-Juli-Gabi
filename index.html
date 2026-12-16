@@ -205,45 +205,58 @@
         .monte[hidden] { display: none; }
         .monte legend { float: left; width: 100%; padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--linha); background: linear-gradient(90deg, var(--rosa-claro), #fff); font: 700 1.1rem "Playfair Display", serif; color: var(--grafite-escuro); }
         .monte legend small { display: block; margin-top: 2px; font: 600 .8rem "Nunito Sans", sans-serif; color: var(--suave); }
-        .monte-grade { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 22px; padding: 20px; }
+        .monte-grade { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; padding: 20px; }
         .etapa + .etapa { margin-top: 20px; }
-        .etapa-titulo { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 800; font-size: .88rem; color: var(--grafite-escuro); }
+        .etapa-titulo { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; font-weight: 800; font-size: .88rem; color: var(--grafite-escuro); }
         .etapa-titulo b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--grafite-escuro); color: #fff; font-size: .75rem; }
         .etapa-titulo small { font-weight: 600; color: var(--suave); }
+        .sugerido { padding: 2px 8px; border-radius: 99px; background: #e8f6ec; color: #2f7a45; font-size: .72rem; font-weight: 800; }
 
         .tamanhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .tamanho { position: relative; }
-        .tamanho input, .deco input, .cor input { position: absolute; opacity: 0; pointer-events: none; }
-        .tamanho span { display: grid; justify-items: center; gap: 4px; height: 100%; padding: 12px 6px 10px; border: 1.5px solid var(--linha); border-radius: 14px; background: #fff; text-align: center; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+        .tamanho input, .escolha input, .cor input { position: absolute; opacity: 0; pointer-events: none; }
+        .tamanho > span { display: grid; justify-items: center; gap: 3px; height: 100%; padding: 12px 6px 11px; border: 1.5px solid var(--linha); border-radius: 14px; background: #fff; text-align: center; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
         .tamanho svg { width: 54px; height: 40px; color: #d8c5ce; transition: color .15s ease; }
-        .tamanho strong { font: 700 1.2rem "Playfair Display", serif; line-height: 1; color: var(--grafite-escuro); }
-        .tamanho em { font-style: normal; font-size: .78rem; font-weight: 700; color: var(--suave); }
+        .tamanho strong { font: 700 1.25rem "Playfair Display", serif; line-height: 1; color: var(--grafite-escuro); }
+        .tamanho em { font-style: normal; font-size: .78rem; font-weight: 700; color: var(--grafite); }
+        .tamanho small { font-size: .74rem; font-weight: 600; color: var(--suave); line-height: 1.3; }
+        .tamanho .valor { margin-top: 3px; font-size: .78rem; font-weight: 800; color: var(--rosa-forte); }
         .tamanho input:checked + span { border-color: var(--rosa); box-shadow: 0 0 0 3px rgba(217, 117, 159, .16); }
         .tamanho input:checked + span svg { color: var(--rosa); }
+
+        .escolhas { display: flex; flex-wrap: wrap; gap: 8px; }
+        .escolha > span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 10px; border: 1.5px solid var(--linha); border-radius: 10px; background: #fff; font-weight: 700; font-size: .86rem; color: var(--grafite); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+        .escolha > span::before { content: ""; flex: none; width: 16px; height: 16px; border: 1.5px solid #cdbac3; border-radius: 5px; background: #fff center / 11px no-repeat; transition: background-color .15s ease, border-color .15s ease; }
+        .escolha input[type=radio] + span::before { border-radius: 50%; }
+        .escolha i { font-style: normal; font-size: .74rem; font-weight: 800; color: var(--suave); }
+        .escolha input:checked + span { border-color: var(--rosa); background: #fff7fa; color: var(--rosa-forte); }
+        .escolha input:checked + span::before { border-color: var(--rosa); background-color: var(--rosa); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+        .escolha input:checked + span i { color: var(--rosa-forte); }
 
         .cores { display: flex; flex-wrap: wrap; gap: 10px; }
         .cor { position: relative; }
         .cor span { display: block; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); cursor: pointer; transition: transform .15s ease; }
         .cor span:hover { transform: scale(1.08); }
-        .cor input:checked + span { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--grafite-escuro); }
+        .cor input:checked + span, .cor-outra.ativa span { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--grafite-escuro); }
         .cor-outra span { background: conic-gradient(#f87171, #fbbf24, #a3e635, #34d399, #60a5fa, #a78bfa, #f472b6, #f87171); }
         .cor-outra input[type=color] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-        .cor-outra.ativa span { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--grafite-escuro); }
         .nome-cor { margin-top: 8px; color: var(--suave); font-size: .82rem; font-weight: 600; }
-
-        .decos { display: flex; flex-wrap: wrap; gap: 8px; }
-        .deco span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border: 1.5px solid var(--linha); border-radius: 10px; background: #fff; font-weight: 700; font-size: .86rem; color: var(--grafite); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
-        .deco span::before { content: ""; width: 16px; height: 16px; border: 1.5px solid #cdbac3; border-radius: 5px; background: #fff center / 11px no-repeat; transition: background-color .15s ease, border-color .15s ease; }
-        .deco input:checked + span { border-color: var(--rosa); background: #fff7fa; color: var(--rosa-forte); }
-        .deco input:checked + span::before { border-color: var(--rosa); background-color: var(--rosa); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-        .tamanho input:focus-visible + span, .deco input:focus-visible + span, .cor input:focus-visible + span { outline: 3px solid var(--rosa); outline-offset: 2px; }
+        .tamanho input:focus-visible + span, .escolha input:focus-visible + span, .cor input:focus-visible + span { outline: 3px solid var(--rosa); outline-offset: 2px; }
 
         .desenho { position: sticky; top: 96px; display: grid; gap: 10px; align-content: start; }
         .desenho-palco { border-radius: 16px; background: radial-gradient(circle at 50% 42%, #fff 0, #fff 38%, var(--rosa-claro) 100%); }
         .desenho svg { display: block; width: 100%; height: auto; }
         .resumo-bolo { padding: 12px 14px; border-radius: 12px; background: var(--creme); font-size: .84rem; line-height: 1.5; }
         .resumo-bolo strong { display: block; font: 700 .95rem "Playfair Display", serif; color: var(--grafite-escuro); }
-        .desenho p { margin: 0; color: var(--suave); font-size: .74rem; text-align: center; }
+        .preco { padding: 14px; border: 1.5px solid #f0cddd; border-radius: 14px; background: #fff; }
+        .preco-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 800; font-size: .82rem; color: var(--grafite); text-transform: uppercase; letter-spacing: .06em; }
+        .preco-total { display: block; margin: 2px 0 8px; font: 700 1.7rem "Playfair Display", serif; color: var(--rosa-forte); }
+        .preco-total small { font: 700 .8rem "Nunito Sans", sans-serif; color: var(--suave); }
+        .preco ul { margin: 0; padding: 8px 0 0; border-top: 1px dashed var(--linha); list-style: none; font-size: .8rem; color: var(--suave); }
+        .preco li { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+        .preco li b { color: var(--grafite); font-weight: 700; white-space: nowrap; }
+        .preco p, .desenho > p { margin: 8px 0 0; color: var(--suave); font-size: .72rem; line-height: 1.45; }
+        .desenho > p { margin: 0; text-align: center; }
         .monte .campo input { background: #fff; }
 
         /* Formulário: aviso */
@@ -304,6 +317,7 @@
             .lista-doces { grid-template-columns: 1fr; }
             .campos { grid-template-columns: 1fr; }
             .monte-grade { grid-template-columns: 1fr; padding: 16px 14px; }
+            .tamanho > span { padding: 10px 4px; }
             .monte legend { padding: 14px; }
             .desenho { position: static; order: -1; max-width: 320px; width: 100%; margin: 0 auto; }
             .tamanhos { gap: 8px; }
@@ -492,43 +506,54 @@
                         </select>
                     </label>
                     <fieldset class="monte" id="monte">
-                        <legend>Monte seu bolo<small>Escolha e veja o desenho na hora</small></legend>
+                        <legend>Monte seu bolo<small>Escolha, veja o desenho e o preço prévio na hora</small></legend>
                         <div class="monte-grade">
                             <div>
                                 <div class="etapa" role="radiogroup" aria-labelledby="t-tamanho">
-                                    <div class="etapa-titulo" id="t-tamanho"><b>1</b> Tamanho</div>
+                                    <div class="etapa-titulo" id="t-tamanho"><b>1</b> Tamanho <span class="sugerido" id="sugerido" hidden></span></div>
                                     <div class="tamanhos">
-                                        <label class="tamanho"><input type="radio" name="tamanho" value="P"><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="17" y="20" width="20" height="15" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>P</strong><em>Pequeno</em></span></label>
-                                        <label class="tamanho"><input type="radio" name="tamanho" value="M" checked><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="12" y="14" width="30" height="21" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>M</strong><em>Médio</em></span></label>
-                                        <label class="tamanho"><input type="radio" name="tamanho" value="G"><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="8" y="20" width="38" height="15" rx="3"/><rect x="15" y="6" width="24" height="13" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>G</strong><em>Grande</em></span></label>
+                                        <label class="tamanho"><input type="radio" name="tamanho" value="P"><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="17" y="20" width="20" height="15" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>P</strong><em>Pequeno</em><small data-pessoas="P"></small><span class="valor" data-valor="P"></span></span></label>
+                                        <label class="tamanho"><input type="radio" name="tamanho" value="M" checked><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="12" y="14" width="30" height="21" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>M</strong><em>Médio</em><small data-pessoas="M"></small><span class="valor" data-valor="M"></span></span></label>
+                                        <label class="tamanho"><input type="radio" name="tamanho" value="G"><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="8" y="20" width="38" height="15" rx="3"/><rect x="15" y="6" width="24" height="13" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>G</strong><em>Grande</em><small data-pessoas="G"></small><span class="valor" data-valor="G"></span></span></label>
                                     </div>
                                 </div>
+                                <div class="etapa" role="radiogroup" aria-labelledby="t-massa">
+                                    <div class="etapa-titulo" id="t-massa"><b>2</b> Massa</div>
+                                    <div class="escolhas" data-opcoes="massa"></div>
+                                </div>
+                                <div class="etapa" role="radiogroup" aria-labelledby="t-recheio">
+                                    <div class="etapa-titulo" id="t-recheio"><b>3</b> Recheio</div>
+                                    <div class="escolhas" data-opcoes="recheio"></div>
+                                </div>
+                                <div class="etapa" role="radiogroup" aria-labelledby="t-cobertura">
+                                    <div class="etapa-titulo" id="t-cobertura"><b>4</b> Cobertura</div>
+                                    <div class="escolhas" data-opcoes="cobertura"></div>
+                                </div>
                                 <div class="etapa" role="radiogroup" aria-labelledby="t-cor">
-                                    <div class="etapa-titulo" id="t-cor"><b>2</b> Cor do bolo</div>
+                                    <div class="etapa-titulo" id="t-cor"><b>5</b> Cor <small id="cor-dica">da cobertura</small></div>
                                     <div class="cores" id="cores"></div>
                                     <div class="nome-cor" id="nome-cor"></div>
                                 </div>
                                 <div class="etapa">
-                                    <div class="etapa-titulo"><b>3</b> Decoração <small>pode marcar várias</small></div>
-                                    <div class="decos">
-                                        <label class="deco"><input type="checkbox" name="deco" value="Morangos"><span>Morangos</span></label>
-                                        <label class="deco"><input type="checkbox" name="deco" value="Brigadeiros"><span>Brigadeiros</span></label>
-                                        <label class="deco"><input type="checkbox" name="deco" value="Flores"><span>Flores</span></label>
-                                        <label class="deco"><input type="checkbox" name="deco" value="Laço"><span>Laço de cetim</span></label>
-                                        <label class="deco"><input type="checkbox" name="deco" value="Topo com nome" id="deco-topo"><span>Topo com nome</span></label>
-                                    </div>
+                                    <div class="etapa-titulo"><b>6</b> Decoração <small>pode marcar várias</small></div>
+                                    <div class="escolhas" data-opcoes="deco"></div>
                                 </div>
                                 <div class="etapa">
-                                    <label class="campo"><span class="etapa-titulo" style="margin:0"><b>4</b> Nome no topo <small>opcional</small></span><input type="text" name="nome_topo" maxlength="14" placeholder="Ex.: Alice" autocomplete="off"></label>
+                                    <label class="campo"><span class="etapa-titulo" style="margin:0"><b>7</b> Nome no topo <small>opcional</small></span><input type="text" name="nome_topo" maxlength="14" placeholder="Ex.: Alice" autocomplete="off"></label>
                                 </div>
                             </div>
                             <div class="desenho">
                                 <div class="desenho-palco" id="desenho-bolo"></div>
                                 <div class="resumo-bolo" id="resumo-bolo" aria-live="polite"></div>
-                                <p>Ilustração para referência. Tamanho, cores e acabamento são confirmados com a Juli.</p>
+                                <div class="preco" aria-live="polite">
+                                    <div class="preco-titulo">Preço prévio <small id="preco-pessoas"></small></div>
+                                    <span class="preco-total" id="preco-total"></span>
+                                    <ul id="preco-itens"></ul>
+                                    <p>Valor estimado pelo site. O preço final é confirmado pela Juli conforme sabores, data e detalhes.</p>
+                                </div>
+                                <p>Ilustração para referência.</p>
                             </div>
                         </div>
-                    </fieldset>
                     </fieldset>
                     <label class="campo largo">Tema, sabores ou ideias<textarea name="detalhes" maxlength="600" placeholder="Ex.: tema jardim em tons de lilás, nome Alice, 1 aninho"></textarea></label>
                 </div>
@@ -688,23 +713,93 @@
     });
 
     // Pedido pronto para o WhatsApp
-    /* ---------- Monte seu bolo: opções e desenho ---------- */
+    /* ==========================================================
+       MONTE SEU BOLO
+       ----------------------------------------------------------
+       PREÇOS E PORÇÕES: a Juli troca os números aqui embaixo.
+       "preco" do tamanho = valor do bolo básico; "extra" = quanto
+       a opção soma ao valor. 0 = sem custo a mais.
+       ========================================================== */
+    const CARDAPIO = {
+        tamanhos: {
+            P: { nome: "Pequeno", pessoas: "10 a 15 pessoas", ate: 15, preco: 160 },
+            M: { nome: "Médio", pessoas: "20 a 25 pessoas", ate: 25, preco: 250 },
+            G: { nome: "Grande", pessoas: "35 a 45 pessoas", ate: 999, preco: 420 }
+        },
+        massa: [
+            { nome: "Baunilha", extra: 0, cor: "#f2d8a2" },
+            { nome: "Chocolate", extra: 0, cor: "#6b3f2a" },
+            { nome: "Red velvet", extra: 20, cor: "#a3313d" },
+            { nome: "Cenoura", extra: 0, cor: "#e6a25a" }
+        ],
+        recheio: [
+            { nome: "Brigadeiro", extra: 0, cor: "#5a3426" },
+            { nome: "Ninho", extra: 0, cor: "#fbf3df" },
+            { nome: "Ninho com morango", extra: 20, cor: "#f6c9cf" },
+            { nome: "Doce de leite", extra: 0, cor: "#c98b4a" },
+            { nome: "Prestígio", extra: 10, cor: "#f7f2e8" },
+            { nome: "Limão", extra: 0, cor: "#f3ec9c" },
+            { nome: "Chocolate belga", extra: 30, cor: "#3e2117" }
+        ],
+        cobertura: [
+            { nome: "Chantininho", extra: 0, id: "chantininho" },
+            { nome: "Buttercream", extra: 20, id: "buttercream" },
+            { nome: "Naked cake", extra: 0, id: "naked" },
+            { nome: "Ganache escorrida", extra: 25, id: "ganache" }
+        ],
+        deco: [
+            { nome: "Morangos", extra: 30, id: "morango" },
+            { nome: "Frutas vermelhas", extra: 35, id: "frutas" },
+            { nome: "Brigadeiros", extra: 30, id: "brigadeiro" },
+            { nome: "Macarons", extra: 45, id: "macaron" },
+            { nome: "Flores", extra: 40, id: "flor" },
+            { nome: "Pérolas", extra: 15, id: "perola" },
+            { nome: "Laço de cetim", extra: 10, id: "laco" },
+            { nome: "Folha de ouro", extra: 35, id: "ouro" },
+            { nome: "Topo com nome", extra: 25, id: "topo" }
+        ]
+    };
     const CORES = [
         ["Branco", "#faf6f0"], ["Rosa", "#f4b6cc"], ["Lilás", "#cdb6ea"], ["Azul", "#a9cdef"],
         ["Verde", "#b9dcb9"], ["Amarelo", "#f6dc8b"], ["Vermelho", "#d9535f"], ["Chocolate", "#7a4b35"]
     ];
-    const TAMANHOS = { P: "Pequeno", M: "Médio", G: "Grande" };
+
     const formBolo = document.getElementById("form-pedido");
     const monte = document.getElementById("monte");
     const caixaCores = document.getElementById("cores");
     const nomeCor = document.getElementById("nome-cor");
     const desenho = document.getElementById("desenho-bolo");
     const resumo = document.getElementById("resumo-bolo");
+    const reais = v => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 0 });
+    const escapar = texto => String(texto).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const lista = itens => itens.length < 2 ? itens.join("") : itens.slice(0, -1).join(", ") + " e " + itens[itens.length - 1];
     let corEscolhida = CORES[1];
+    let tamanhoTocado = false;
 
+    // Monta as opções a partir do cardápio
+    Object.entries(CARDAPIO.tamanhos).forEach(([letra, t]) => {
+        monte.querySelector(`[data-pessoas="${letra}"]`).textContent = "serve " + t.pessoas;
+        monte.querySelector(`[data-valor="${letra}"]`).textContent = "a partir de " + reais(t.preco);
+    });
+    ["massa", "recheio", "cobertura", "deco"].forEach(grupo => {
+        const multiplo = grupo === "deco";
+        monte.querySelector(`[data-opcoes="${grupo}"]`).innerHTML = CARDAPIO[grupo].map((o, i) =>
+            `<label class="escolha"><input type="${multiplo ? "checkbox" : "radio"}" name="${grupo}" value="${escapar(o.nome)}"${!multiplo && i === 0 ? " checked" : ""}${o.id === "topo" ? ' id="deco-topo"' : ""}><span>${escapar(o.nome)}${o.extra ? ` <i>+${reais(o.extra)}</i>` : ""}</span></label>`
+        ).join("");
+    });
     caixaCores.innerHTML = CORES.map(([nome, hex], i) =>
         `<label class="cor" title="${nome}"><input type="radio" name="cor" value="${nome}" data-hex="${hex}"${i === 1 ? " checked" : ""} aria-label="${nome}"><span style="background:${hex}"></span></label>`
     ).join("") + `<label class="cor cor-outra" title="Outra cor"><span></span><input type="color" id="cor-outra" value="#f6a5c0" aria-label="Escolher outra cor"></label>`;
+
+    const achar = (grupo, nome) => CARDAPIO[grupo].find(o => o.nome === nome) || CARDAPIO[grupo][0];
+    const escolhidos = () => ({
+        tamanho: formBolo.tamanho.value || "M",
+        massa: achar("massa", formBolo.massa.value),
+        recheio: achar("recheio", formBolo.recheio.value),
+        cobertura: achar("cobertura", formBolo.cobertura.value),
+        decos: [...formBolo.querySelectorAll("input[name=deco]:checked")].map(c => achar("deco", c.value)),
+        nomeTopo: formBolo.nome_topo.value.trim()
+    });
 
     // Clareia (+) ou escurece (−) uma cor
     const tom = (hex, quanto) => {
@@ -712,25 +807,62 @@
         const canal = v => Math.max(0, Math.min(255, Math.round(quanto > 0 ? v + (255 - v) * quanto : v * (1 + quanto))));
         return "#" + [n >> 16, (n >> 8) & 255, n & 255].map(v => canal(v).toString(16).padStart(2, "0")).join("");
     };
-    const escapar = texto => texto.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const lista = itens => itens.length < 2 ? itens.join("") : itens.slice(0, -1).join(", ") + " e " + itens[itens.length - 1];
+
+    /* ---------- Enfeites desenhados (cada um centrado em x, y) ---------- */
+    const ENFEITES = {
+        morango: (x, y, n) => {
+            const r = n % 2 ? -14 : 12;
+            const sementes = [[-3, -3], [3, -2], [0, 2], [-4, 3], [4, 4], [-1, 7], [2, 9]]
+                .map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx=".8" ry="1.2" fill="#ffe7a3"/>`).join("");
+            return `<g transform="translate(${x} ${y - 9}) rotate(${r})">
+                <path d="M0 -6 C8 -7 10 -1 9 4 C8 9 3 13 0 14 C-3 13 -8 9 -9 4 C-10 -1 -8 -7 0 -6 Z" fill="url(#g-morango)"/>
+                <path d="M-5 -3 C-6 2 -4 7 -1 10" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+                ${sementes}
+                <path d="M0 -6 L-7 -9 L-3 -5 L-6 -1 L-1 -4 L0 1 L1 -4 L6 -1 L3 -5 L7 -9 Z" fill="#3f9b4a"/>
+                <path d="M0 -6 v-5" stroke="#2f7a38" stroke-width="1.6" stroke-linecap="round"/>
+            </g>`;
+        },
+        frutas: (x, y, n) => n % 2
+            ? `<g transform="translate(${x} ${y - 6})"><circle r="5.5" fill="url(#g-mirtilo)"/><path d="M-1.5 -5 l1.5 1.5 l1.5 -1.5" fill="none" stroke="#2a2440" stroke-width="1"/><circle cx="-2" cy="-1.5" r="1.4" fill="#fff" opacity=".35"/></g>`
+            : `<g transform="translate(${x} ${y - 8})">${[[-3, -3], [3, -3], [0, -6], [-4, 2], [4, 2], [0, 0], [-1.5, 5], [2, 5]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.9" fill="#d23e5c"/><circle cx="${a - .8}" cy="${b - .8}" r=".9" fill="#fff" opacity=".4"/>`).join("")}</g>`,
+        brigadeiro: (x, y) => `<g transform="translate(${x} ${y - 6})"><path d="M-9 4 L-7 9 H7 L9 4 Z" fill="#7a4b35" opacity=".5"/><circle r="8.5" fill="url(#g-brigadeiro)"/>${[[-4, -4, 20], [2, -5, -30], [4, 1, 60], [-2, 2, 10], [-5, 0, 80], [1, 5, -50], [5, -2, 30]].map(([a, b, r]) => `<rect x="${a - 1.4}" y="${b - .5}" width="2.8" height="1" rx=".5" fill="#2a160e" transform="rotate(${r} ${a} ${b})"/>`).join("")}</g>`,
+        macaron: (x, y, n) => {
+            const c = ["#f7b7cf", "#c9b6ec", "#b8e0c4", "#f8dc8f"][n % 4];
+            return `<g transform="translate(${x} ${y - 8}) rotate(${n % 2 ? 8 : -8})"><ellipse cy="-4" rx="9" ry="4.2" fill="${c}"/><rect x="-8" y="-3" width="16" height="3.5" fill="#fff6ea"/><ellipse cy="2.5" rx="9" ry="4.2" fill="${tom(c, -0.08)}"/><path d="M-8.5 -2.6 q8.5 2 17 0 M-8.5 1 q8.5 2 17 0" fill="none" stroke="${tom(c, -0.2)}" stroke-width=".8" stroke-dasharray="1 1.2"/><ellipse cx="-3" cy="-5.5" rx="3" ry="1" fill="#fff" opacity=".45"/></g>`;
+        },
+        flor: (x, y, n) => {
+            const c = ["#f3a3c1", "#fbe3ec", "#e98fb1"][n % 3];
+            return `<g transform="translate(${x} ${y - 7})"><path d="M-9 3 q-4 -6 2 -7 M9 3 q4 -6 -2 -7" fill="#5aa86a"/><circle r="9" fill="${tom(c, -0.12)}"/><circle r="7" fill="${c}"/><path d="M0 0 m-5 1 a5 5 0 1 1 9 -2 a3.5 3.5 0 1 1 -6 -1 a2 2 0 1 1 3 1" fill="none" stroke="${tom(c, -0.25)}" stroke-width="1.2" stroke-linecap="round"/></g>`;
+        },
+        perola: (x, y) => `<circle cx="${x}" cy="${y}" r="3.1" fill="url(#g-perola)"/>`,
+        ouro: (x, y, n) => `<path transform="translate(${x} ${y}) rotate(${n * 47})" d="M-4 -2 l3 -2 l4 1 l2 3 l-2 3 l-4 0 l-3 -2 Z" fill="url(#g-ouro)" opacity=".95"/>`
+    };
 
     const desenhar = () => {
-        const tamanho = formBolo.tamanho.value || "M";
+        const e = escolhidos();
         const cor = corEscolhida[1];
-        const decos = [...formBolo.querySelectorAll("input[name=deco]:checked")].map(c => c.value);
-        const nomeTopo = formBolo.nome_topo.value.trim();
+        const ids = e.decos.map(d => d.id);
+        const naked = e.cobertura.id === "naked";
+        const ganache = e.cobertura.id === "ganache";
+        const massa = e.massa.cor;
+        const creme = naked ? e.recheio.cor : cor;
 
-        // Andares de baixo para cima: [largura, altura]
-        const andares = { P: [[128, 72]], M: [[168, 90]], G: [[186, 80], [128, 68]] }[tamanho];
+        const andares = { P: [[128, 72]], M: [[168, 90]], G: [[186, 82], [128, 68]] }[e.tamanho];
         const cx = 150;
         let base = 226;
 
         let svg = `<defs>
             <linearGradient id="g-massa" x1="0" x2="1"><stop offset="0" stop-color="${tom(cor, -0.16)}"/><stop offset=".28" stop-color="${tom(cor, 0.12)}"/><stop offset=".55" stop-color="${cor}"/><stop offset="1" stop-color="${tom(cor, -0.24)}"/></linearGradient>
+            <linearGradient id="g-pao" x1="0" x2="1"><stop offset="0" stop-color="${tom(massa, -0.2)}"/><stop offset=".3" stop-color="${tom(massa, 0.1)}"/><stop offset="1" stop-color="${tom(massa, -0.25)}"/></linearGradient>
             <linearGradient id="g-cobertura" x1="0" x2="1"><stop offset="0" stop-color="${tom(cor, 0.3)}"/><stop offset=".35" stop-color="${tom(cor, 0.62)}"/><stop offset="1" stop-color="${tom(cor, 0.25)}"/></linearGradient>
+            <linearGradient id="g-ganache" x1="0" x2="1"><stop offset="0" stop-color="#3b2016"/><stop offset=".35" stop-color="#6a3a27"/><stop offset="1" stop-color="#2e170f"/></linearGradient>
             <linearGradient id="g-prato" x1="0" x2="1"><stop offset="0" stop-color="#e6dde1"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#ddd2d7"/></linearGradient>
             <radialGradient id="g-sombra"><stop offset="0" stop-color="#6e3250" stop-opacity=".22"/><stop offset="1" stop-color="#6e3250" stop-opacity="0"/></radialGradient>
+            <radialGradient id="g-morango" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff6b78"/><stop offset=".6" stop-color="#d9253a"/><stop offset="1" stop-color="#9e1426"/></radialGradient>
+            <radialGradient id="g-mirtilo" cx=".35" cy=".3"><stop offset="0" stop-color="#6d6aa8"/><stop offset="1" stop-color="#2a2852"/></radialGradient>
+            <radialGradient id="g-brigadeiro" cx=".35" cy=".3"><stop offset="0" stop-color="#7a4b35"/><stop offset="1" stop-color="#3a1f15"/></radialGradient>
+            <radialGradient id="g-perola" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f2ece6"/><stop offset="1" stop-color="#cfc4bd"/></radialGradient>
+            <linearGradient id="g-ouro" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#d8a83c"/><stop offset="1" stop-color="#a87a1e"/></linearGradient>
         </defs>`;
 
         // Suporte de bolo
@@ -743,23 +875,49 @@
             const x = cx - w / 2;
             const y = base - h;
             const ry = w * 0.095;
-            svg += `<path d="M${x} ${y} v${h} a${w / 2} ${ry} 0 0 0 ${w} 0 v-${h}" fill="url(#g-massa)"/>`;
-            // Cobertura escorrendo (pingos de tamanhos diferentes)
-            const pingos = Math.max(5, Math.round(w / 20));
-            let gota = `M${x} ${y}`;
-            for (let i = 0; i < pingos; i++) {
-                const passo = w / pingos;
-                const px = x + passo * (i + 0.5);
-                const fundo = y + 10 + [9, 16, 6, 13, 19, 8][i % 6] * (h / 90);
-                gota += ` L${px - passo * 0.32} ${y + 4} C${px - passo * 0.32} ${fundo} ${px + passo * 0.32} ${fundo} ${px + passo * 0.32} ${y + 4}`;
+            const lateral = `M${x} ${y} v${h} a${w / 2} ${ry} 0 0 0 ${w} 0 v-${h}`;
+
+            if (naked) {
+                // Camadas de massa e recheio aparecendo
+                svg += `<path d="${lateral}" fill="url(#g-pao)"/>`;
+                const faixas = 3;
+                for (let f = 1; f <= faixas; f++) {
+                    const fy = y + (h / (faixas + 1)) * f;
+                    svg += `<path d="M${x} ${fy - 3} a${w / 2} ${ry} 0 0 0 ${w} 0 v7 a${w / 2} ${ry} 0 0 1 -${w} 0 Z" fill="${creme}"/>`;
+                    svg += `<path d="M${x} ${fy + 4} a${w / 2} ${ry} 0 0 0 ${w} 0" fill="none" stroke="${tom(creme, -0.2)}" stroke-opacity=".5"/>`;
+                }
+                svg += `<path d="M${x} ${y + 6} a${w / 2} ${ry} 0 0 0 ${w} 0" fill="none" stroke="${tom(creme, 0.2)}" stroke-width="4" stroke-opacity=".7"/>`;
+                svg += `<ellipse cx="${cx}" cy="${y}" rx="${w / 2}" ry="${ry}" fill="${tom(creme, 0.25)}" stroke="${tom(creme, -0.12)}"/>`;
+            } else {
+                svg += `<path d="${lateral}" fill="url(#g-massa)"/>`;
+                svg += `<rect x="${x + w * 0.16}" y="${y + 22}" width="${w * 0.05}" height="${h - 30}" rx="${w * 0.025}" fill="#fff" opacity=".22"/>`;
+                // Escorrido: da mesma cor (claro) ou ganache de chocolate
+                const pingos = Math.max(5, Math.round(w / 20));
+                let gota = `M${x} ${y}`;
+                for (let i = 0; i < pingos; i++) {
+                    const passo = w / pingos;
+                    const px = x + passo * (i + 0.5);
+                    const fundo = y + 10 + [9, 16, 6, 13, 19, 8][i % 6] * (h / 90) * (ganache ? 1.5 : 1);
+                    gota += ` L${px - passo * 0.32} ${y + 4} C${px - passo * 0.32} ${fundo} ${px + passo * 0.32} ${fundo} ${px + passo * 0.32} ${y + 4}`;
+                }
+                svg += `<path d="${gota} L${x + w} ${y} Z" fill="${ganache ? "url(#g-ganache)" : "url(#g-cobertura)"}"/>`;
+                svg += `<ellipse cx="${cx}" cy="${y}" rx="${w / 2}" ry="${ry}" fill="${ganache ? "#4a271a" : tom(cor, 0.6)}"/>`;
+                svg += `<ellipse cx="${cx - w * 0.12}" cy="${y - ry * 0.2}" rx="${w * 0.22}" ry="${ry * 0.35}" fill="#fff" opacity="${ganache ? .18 : .45}"/>`;
+                // Chantininho: bordinha de bicos na base
+                if (e.cobertura.id === "chantininho") {
+                    const bicos = Math.round(w / 9);
+                    for (let i = 0; i <= bicos; i++) {
+                        const a = Math.PI * (i / bicos);
+                        svg += `<circle cx="${cx - Math.cos(a) * w / 2}" cy="${y + h + Math.sin(a) * ry - 1}" r="4.2" fill="${tom(cor, 0.5)}" stroke="${tom(cor, -0.1)}" stroke-width=".6"/>`;
+                    }
+                }
             }
-            svg += `<path d="${gota} L${x + w} ${y} Z" fill="url(#g-cobertura)"/>`;
-            svg += `<ellipse cx="${cx}" cy="${y}" rx="${w / 2}" ry="${ry}" fill="${tom(cor, 0.6)}"/>`;
-            svg += `<ellipse cx="${cx - w * 0.12}" cy="${y - ry * 0.2}" rx="${w * 0.22}" ry="${ry * 0.35}" fill="#fff" opacity=".45"/>`;
-            // Brilho vertical
-            svg += `<rect x="${x + w * 0.16}" y="${y + 22}" width="${w * 0.05}" height="${h - 30}" rx="${w * 0.025}" fill="#fff" opacity=".22"/>`;
-            if (decos.includes("Laço")) {
-                const fy = y + h * 0.66;
+
+            if (ids.includes("ouro") && !naked) {
+                [[.22, .35], [.7, .55], [.4, .75], [.82, .3], [.3, .55]].forEach(([fx, fy], k) => { svg += ENFEITES.ouro(x + w * fx, y + h * fy, k + n); });
+            }
+            if (ids.includes("laco")) {
+                const fy = y + h * 0.62;
                 svg += `<path d="M${x} ${fy} a${w / 2} ${ry} 0 0 0 ${w} 0 v11 a${w / 2} ${ry} 0 0 1 -${w} 0 Z" fill="#f6c3d6"/>`;
                 svg += `<path d="M${x} ${fy + 2} a${w / 2} ${ry} 0 0 0 ${w} 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`;
                 if (n === 0) {
@@ -770,46 +928,83 @@
                     svg += `<ellipse cx="${cx}" cy="${ly}" rx="5" ry="5.5" fill="#d9759f"/>`;
                 }
             }
+            if (ids.includes("perola")) {
+                const qtd = Math.round(w / 8);
+                for (let i = 0; i <= qtd; i++) {
+                    const a = Math.PI * (i / qtd);
+                    svg += ENFEITES.perola(cx - Math.cos(a) * (w / 2 - 1), y + h + Math.sin(a) * ry - 3 - (e.cobertura.id === "chantininho" ? 6 : 0));
+                }
+            }
             topo = { y, w, ry };
             base = y;
         });
 
-        // Enfeites em cima do último andar
-        const enfeites = [];
-        if (decos.includes("Morangos")) enfeites.push("m");
-        if (decos.includes("Brigadeiros")) enfeites.push("b");
-        if (decos.includes("Flores")) enfeites.push("f");
-        const lugares = topo.w > 150 ? 9 : 7;
-        for (let i = 0; i < lugares && enfeites.length; i++) {
-            const tipo = enfeites[i % enfeites.length];
-            const ang = Math.PI * (i / (lugares - 1));
-            const ex = cx - Math.cos(ang) * (topo.w / 2 - 13);
-            const ey = topo.y - Math.sin(ang) * (topo.ry - 3) + 2;
-            if (tipo === "m") svg += `<path d="M${ex} ${ey - 12} c8 0 9 6 7 11 c-2 5 -5 8 -7 9 c-2 -1 -5 -4 -7 -9 c-2 -5 -1 -11 7 -11 Z" fill="#d93a4b"/><path d="M${ex} ${ey - 12} c3 0 5 2 5 4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><path d="M${ex - 6} ${ey - 12} q6 -6 12 0 q-6 -2 -12 0 Z" fill="#3f9b4a"/><g fill="#f6d36b"><circle cx="${ex - 2}" cy="${ey - 5}" r=".9"/><circle cx="${ex + 3}" cy="${ey - 3}" r=".9"/><circle cx="${ex}" cy="${ey + 1}" r=".9"/></g>`;
-            if (tipo === "b") svg += `<circle cx="${ex}" cy="${ey - 4}" r="8.5" fill="#4b2a1e"/><circle cx="${ex - 2.5}" cy="${ey - 7}" r="3" fill="#7a4b35" opacity=".6"/><g fill="#2e1a12"><rect x="${ex - 4}" y="${ey - 9}" width="3" height="1.2" rx=".6"/><rect x="${ex + 2}" y="${ey - 6}" width="3" height="1.2" rx=".6"/><rect x="${ex - 1}" y="${ey - 2}" width="3" height="1.2" rx=".6"/></g>`;
-            if (tipo === "f") svg += `<g fill="#f3a3c1">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="${ex + Math.cos((a - 90) * Math.PI / 180) * 5.5}" cy="${ey - 5 + Math.sin((a - 90) * Math.PI / 180) * 5.5}" rx="4.6" ry="5.4" transform="rotate(${a} ${ex + Math.cos((a - 90) * Math.PI / 180) * 5.5} ${ey - 5 + Math.sin((a - 90) * Math.PI / 180) * 5.5})"/>`).join("")}</g><circle cx="${ex}" cy="${ey - 5}" r="3.2" fill="#f2c94c"/>`;
+        // Enfeites em cima do último andar (de trás para frente, para os da frente ficarem por cima)
+        const emCima = ["morango", "frutas", "brigadeiro", "macaron", "flor"].filter(id => ids.includes(id));
+        if (emCima.length) {
+            const lugares = topo.w > 150 ? 9 : 7;
+            const pontos = [];
+            for (let i = 0; i < lugares; i++) {
+                const ang = Math.PI * (i / (lugares - 1));
+                pontos.push([cx - Math.cos(ang) * (topo.w / 2 - 13), topo.y - Math.sin(ang) * (topo.ry - 3) + 2, i]);
+                pontos.push([cx - Math.cos(ang) * (topo.w / 2 - 13), topo.y + Math.sin(ang) * (topo.ry - 3) + 2, i + lugares]);
+            }
+            pontos.sort((a, b) => a[1] - b[1]).forEach(([px, py, k], n) => {
+                if (k >= lugares && (k - lugares) % 2) return; // na frente, um sim um não
+                svg += ENFEITES[emCima[k % emCima.length]](px, py, n);
+            });
         }
 
-        if (decos.includes("Topo com nome")) {
-            const texto = escapar(nomeTopo || "Seu nome");
-            const ty = topo.y - 50;
+        if (ids.includes("topo")) {
+            const texto = escapar(e.nomeTopo || "Seu nome");
+            const ty = topo.y - 52;
             svg += `<g stroke="#c49a3c" stroke-width="2" stroke-linecap="round"><line x1="${cx - 26}" y1="${ty + 10}" x2="${cx - 26}" y2="${topo.y + 2}"/><line x1="${cx + 26}" y1="${ty + 10}" x2="${cx + 26}" y2="${topo.y + 2}"/></g>`;
-            svg += `<text x="${cx}" y="${ty + 8}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="36" fill="#c49a3c" stroke="#fff" stroke-width="3" paint-order="stroke">${texto}</text>`;
+            svg += `<text x="${cx}" y="${ty + 8}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="36" fill="url(#g-ouro)" stroke="#fff" stroke-width="3" paint-order="stroke">${texto}</text>`;
         }
 
         desenho.innerHTML = `<svg viewBox="0 0 300 262" role="img" aria-label="Desenho do bolo">${svg}</svg>`;
+
+        // Cor: no naked a cor vale para o recheio aparente
+        document.getElementById("cor-dica").textContent = naked ? "(no naked não usa: aparece a massa e o recheio)" : ganache ? "da massa por fora" : "da cobertura";
         nomeCor.textContent = corEscolhida[0];
 
-        const extras = decos.filter(d => d !== "Topo com nome").map(d => d.toLowerCase());
-        resumo.innerHTML = `<strong>Bolo ${tamanho} · ${escapar(TAMANHOS[tamanho])}</strong>` +
-            `Cor ${escapar(corEscolhida[0].toLowerCase())}` +
-            (extras.length ? ` com ${escapar(lista(extras))}` : "") +
-            (decos.includes("Topo com nome") ? `<br>Topo: “${escapar(nomeTopo || "seu nome")}”` : "");
+        // Resumo
+        const t = CARDAPIO.tamanhos[e.tamanho];
+        const extras = e.decos.filter(d => d.id !== "topo").map(d => d.nome.toLowerCase());
+        resumo.innerHTML = `<strong>Bolo ${e.tamanho} · ${escapar(t.nome)}</strong>` +
+            `Massa ${escapar(e.massa.nome.toLowerCase())}, recheio de ${escapar(e.recheio.nome.toLowerCase())}, ${escapar(e.cobertura.nome.toLowerCase())}` +
+            (naked ? "" : ` ${escapar(corEscolhida[0].toLowerCase())}`) +
+            (extras.length ? `<br>Com ${escapar(lista(extras))}` : "") +
+            (ids.includes("topo") ? `<br>Topo: “${escapar(e.nomeTopo || "seu nome")}”` : "");
+
+        // Preço prévio
+        const itens = [[`Bolo ${e.tamanho} (${t.nome.toLowerCase()})`, t.preco]];
+        [e.massa, e.recheio, e.cobertura].forEach(o => { if (o.extra) itens.push([o.nome, o.extra]); });
+        e.decos.forEach(d => { if (d.extra) itens.push([d.nome, d.extra]); });
+        const total = itens.reduce((soma, [, v]) => soma + v, 0);
+        document.getElementById("preco-total").innerHTML = `${reais(total)} <small>estimado</small>`;
+        document.getElementById("preco-pessoas").textContent = "serve " + t.pessoas;
+        document.getElementById("preco-itens").innerHTML = itens.map(([nome, v], i) => `<li><span>${escapar(nome)}</span><b>${i ? "+ " : ""}${reais(v)}</b></li>`).join("");
+        return total;
+    };
+
+    // Quantas pessoas → sugere o tamanho (até a pessoa escolher um)
+    const campoPessoas = formBolo.querySelector("input[name=pessoas]");
+    const sugerir = () => {
+        const n = parseInt(campoPessoas.value, 10);
+        const selo = document.getElementById("sugerido");
+        if (!(n > 0)) { selo.hidden = true; return; }
+        const letra = Object.keys(CARDAPIO.tamanhos).find(l => n <= CARDAPIO.tamanhos[l].ate) || "G";
+        selo.hidden = false;
+        selo.textContent = `Para ${n} pessoas: ${letra}`;
+        if (!tamanhoTocado) formBolo.querySelector(`input[name=tamanho][value="${letra}"]`).checked = true;
     };
 
     formBolo.addEventListener("input", evento => {
         const alvo = evento.target;
         const outra = caixaCores.querySelector(".cor-outra");
+        if (alvo.name === "tamanho") tamanhoTocado = true;
+        if (alvo.name === "pessoas") sugerir();
         if (alvo.name === "cor") { corEscolhida = [alvo.value, alvo.dataset.hex]; outra.classList.remove("ativa"); }
         if (alvo.id === "cor-outra") {
             corEscolhida = ["Outra (" + alvo.value.toUpperCase() + ")", alvo.value];
@@ -841,10 +1036,12 @@
             data && `• Data da festa: ${data}`,
             dados.get("pessoas") && `• Pessoas: ${dados.get("pessoas")}`,
             ...(monte.hidden ? [] : [
-                `• Tamanho do bolo: ${{ P: "P (pequeno)", M: "M (médio)", G: "G (grande)" }[dados.get("tamanho")] || "a combinar"}`,
-                `• Cor do bolo: ${corEscolhida[0]}`,
+                `• Bolo: ${dados.get("tamanho")} (${CARDAPIO.tamanhos[dados.get("tamanho")].nome.toLowerCase()}, serve ${CARDAPIO.tamanhos[dados.get("tamanho")].pessoas})`,
+                `• Massa: ${dados.get("massa")} · Recheio: ${dados.get("recheio")}`,
+                `• Cobertura: ${dados.get("cobertura")}${dados.get("cobertura") === "Naked cake" ? "" : " · Cor: " + corEscolhida[0]}`,
                 dados.getAll("deco").length && `• Decoração: ${dados.getAll("deco").join(", ")}`,
-                dados.get("nome_topo").trim() && `• Nome no topo: ${dados.get("nome_topo").trim()}`
+                dados.get("nome_topo").trim() && `• Nome no topo: ${dados.get("nome_topo").trim()}`,
+                `• Preço prévio do site: R$ ${desenhar().toLocaleString("pt-BR")} (estimado)`
             ]),
             dados.get("detalhes").trim() && `• Ideias: ${dados.get("detalhes").trim()}`
         ].filter(Boolean);
