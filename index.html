@@ -147,7 +147,7 @@
 
         /* Pedido */
         .pedido { background: linear-gradient(180deg, var(--rosa-claro), var(--creme)); }
-        .pedido .conteiner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+        .pedido .conteiner { display: grid; grid-template-columns: .75fr 1.25fr; gap: 50px; align-items: start; }
         .passos { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
         .passos li { position: relative; padding: 0 0 0 64px; counter-increment: passo; }
         .passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--rosa); color: #fff; font: 700 1.2rem "Playfair Display", serif; }
@@ -201,31 +201,49 @@
         .insta .centro { text-align: center; }
 
         /* Monte seu bolo */
-        .monte { grid-column: 1 / -1; margin: 6px 0 0; padding: 18px; border: 1.5px dashed #e7c3d3; border-radius: 18px; background: #fffafc; }
+        .monte { grid-column: 1 / -1; min-width: 0; margin: 8px 0 0; padding: 0; border: 1px solid var(--linha); border-radius: 20px; background: #fff; overflow: hidden; }
         .monte[hidden] { display: none; }
-        .monte legend { padding: 0 8px; font: 700 1.05rem "Playfair Display", serif; color: var(--grafite-escuro); }
-        .monte-grade { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: start; }
-        .grupo + .grupo { margin-top: 14px; }
-        .grupo > span { display: block; margin-bottom: 7px; font-weight: 700; font-size: .85rem; color: var(--grafite); }
-        .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
-        .opcao { position: relative; }
-        .opcao input { position: absolute; opacity: 0; pointer-events: none; }
-        .opcao span { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px; border: 1.5px solid var(--linha); border-radius: 99px; background: #fff; font-weight: 700; font-size: .88rem; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
-        .opcao input:checked + span { border-color: var(--rosa); background: var(--rosa-claro); color: var(--rosa-forte); }
-        .opcao input:focus-visible + span { outline: 3px solid var(--rosa); outline-offset: 2px; }
-        .opcao .tam { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--rosa); color: #fff; font-size: .8rem; }
-        .cores { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-        .cor input { position: absolute; opacity: 0; pointer-events: none; }
+        .monte legend { float: left; width: 100%; padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--linha); background: linear-gradient(90deg, var(--rosa-claro), #fff); font: 700 1.1rem "Playfair Display", serif; color: var(--grafite-escuro); }
+        .monte legend small { display: block; margin-top: 2px; font: 600 .8rem "Nunito Sans", sans-serif; color: var(--suave); }
+        .monte-grade { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 22px; padding: 20px; }
+        .etapa + .etapa { margin-top: 20px; }
+        .etapa-titulo { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 800; font-size: .88rem; color: var(--grafite-escuro); }
+        .etapa-titulo b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--grafite-escuro); color: #fff; font-size: .75rem; }
+        .etapa-titulo small { font-weight: 600; color: var(--suave); }
+
+        .tamanhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .tamanho { position: relative; }
+        .tamanho input, .deco input, .cor input { position: absolute; opacity: 0; pointer-events: none; }
+        .tamanho span { display: grid; justify-items: center; gap: 4px; height: 100%; padding: 12px 6px 10px; border: 1.5px solid var(--linha); border-radius: 14px; background: #fff; text-align: center; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+        .tamanho svg { width: 54px; height: 40px; color: #d8c5ce; transition: color .15s ease; }
+        .tamanho strong { font: 700 1.2rem "Playfair Display", serif; line-height: 1; color: var(--grafite-escuro); }
+        .tamanho em { font-style: normal; font-size: .78rem; font-weight: 700; color: var(--suave); }
+        .tamanho input:checked + span { border-color: var(--rosa); box-shadow: 0 0 0 3px rgba(217, 117, 159, .16); }
+        .tamanho input:checked + span svg { color: var(--rosa); }
+
+        .cores { display: flex; flex-wrap: wrap; gap: 10px; }
         .cor { position: relative; }
-        .cor span { display: block; width: 36px; height: 36px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--linha); cursor: pointer; }
-        .cor input:checked + span { box-shadow: 0 0 0 3px var(--rosa); }
-        .cor input:focus-visible + span { outline: 3px solid var(--rosa-forte); outline-offset: 3px; }
-        .cor-outra { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .82rem; color: var(--suave); cursor: pointer; }
-        .cor-outra input { width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-        .nome-cor { margin-top: 6px; color: var(--suave); font-size: .82rem; }
-        .desenho { position: sticky; top: 96px; padding: 12px; border-radius: 16px; background: linear-gradient(180deg, #fff, var(--rosa-claro)); text-align: center; }
-        .desenho svg { width: 100%; height: auto; }
-        .desenho p { margin: 4px 0 0; color: var(--suave); font-size: .78rem; }
+        .cor span { display: block; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); cursor: pointer; transition: transform .15s ease; }
+        .cor span:hover { transform: scale(1.08); }
+        .cor input:checked + span { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--grafite-escuro); }
+        .cor-outra span { background: conic-gradient(#f87171, #fbbf24, #a3e635, #34d399, #60a5fa, #a78bfa, #f472b6, #f87171); }
+        .cor-outra input[type=color] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .cor-outra.ativa span { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--grafite-escuro); }
+        .nome-cor { margin-top: 8px; color: var(--suave); font-size: .82rem; font-weight: 600; }
+
+        .decos { display: flex; flex-wrap: wrap; gap: 8px; }
+        .deco span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border: 1.5px solid var(--linha); border-radius: 10px; background: #fff; font-weight: 700; font-size: .86rem; color: var(--grafite); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+        .deco span::before { content: ""; width: 16px; height: 16px; border: 1.5px solid #cdbac3; border-radius: 5px; background: #fff center / 11px no-repeat; transition: background-color .15s ease, border-color .15s ease; }
+        .deco input:checked + span { border-color: var(--rosa); background: #fff7fa; color: var(--rosa-forte); }
+        .deco input:checked + span::before { border-color: var(--rosa); background-color: var(--rosa); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+        .tamanho input:focus-visible + span, .deco input:focus-visible + span, .cor input:focus-visible + span { outline: 3px solid var(--rosa); outline-offset: 2px; }
+
+        .desenho { position: sticky; top: 96px; display: grid; gap: 10px; align-content: start; }
+        .desenho-palco { border-radius: 16px; background: radial-gradient(circle at 50% 42%, #fff 0, #fff 38%, var(--rosa-claro) 100%); }
+        .desenho svg { display: block; width: 100%; height: auto; }
+        .resumo-bolo { padding: 12px 14px; border-radius: 12px; background: var(--creme); font-size: .84rem; line-height: 1.5; }
+        .resumo-bolo strong { display: block; font: 700 .95rem "Playfair Display", serif; color: var(--grafite-escuro); }
+        .desenho p { margin: 0; color: var(--suave); font-size: .74rem; text-align: center; }
         .monte .campo input { background: #fff; }
 
         /* Formulário: aviso */
@@ -285,9 +303,10 @@
             .cartao p { display: none; }
             .lista-doces { grid-template-columns: 1fr; }
             .campos { grid-template-columns: 1fr; }
-            .monte { padding: 14px 12px; }
-            .monte-grade { grid-template-columns: 1fr; }
-            .desenho { position: static; order: -1; max-width: 300px; width: 100%; margin: 0 auto; }
+            .monte-grade { grid-template-columns: 1fr; padding: 16px 14px; }
+            .monte legend { padding: 14px; }
+            .desenho { position: static; order: -1; max-width: 320px; width: 100%; margin: 0 auto; }
+            .tamanhos { gap: 8px; }
             .formulario { padding: 22px 18px; }
             .ampliada { padding: 70px 12px 90px; }
             .ampliada .anterior, .ampliada .proxima { top: auto; bottom: 18px; transform: none; }
@@ -473,41 +492,43 @@
                         </select>
                     </label>
                     <fieldset class="monte" id="monte">
-                        <legend>Monte seu bolo</legend>
+                        <legend>Monte seu bolo<small>Escolha e veja o desenho na hora</small></legend>
                         <div class="monte-grade">
                             <div>
-                                <div class="grupo" role="radiogroup" aria-label="Tamanho do bolo">
-                                    <span>Tamanho</span>
-                                    <div class="opcoes">
-                                        <label class="opcao"><input type="radio" name="tamanho" value="P"><span><b class="tam">P</b> Pequeno</span></label>
-                                        <label class="opcao"><input type="radio" name="tamanho" value="M" checked><span><b class="tam">M</b> Médio</span></label>
-                                        <label class="opcao"><input type="radio" name="tamanho" value="G"><span><b class="tam">G</b> Grande</span></label>
+                                <div class="etapa" role="radiogroup" aria-labelledby="t-tamanho">
+                                    <div class="etapa-titulo" id="t-tamanho"><b>1</b> Tamanho</div>
+                                    <div class="tamanhos">
+                                        <label class="tamanho"><input type="radio" name="tamanho" value="P"><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="17" y="20" width="20" height="15" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>P</strong><em>Pequeno</em></span></label>
+                                        <label class="tamanho"><input type="radio" name="tamanho" value="M" checked><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="12" y="14" width="30" height="21" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>M</strong><em>Médio</em></span></label>
+                                        <label class="tamanho"><input type="radio" name="tamanho" value="G"><span><svg viewBox="0 0 54 40" aria-hidden="true" fill="currentColor"><rect x="8" y="20" width="38" height="15" rx="3"/><rect x="15" y="6" width="24" height="13" rx="3"/><rect x="4" y="36" width="46" height="3" rx="1.5" opacity=".6"/></svg><strong>G</strong><em>Grande</em></span></label>
                                     </div>
                                 </div>
-                                <div class="grupo" role="radiogroup" aria-label="Cor do bolo">
-                                    <span>Cor do bolo</span>
+                                <div class="etapa" role="radiogroup" aria-labelledby="t-cor">
+                                    <div class="etapa-titulo" id="t-cor"><b>2</b> Cor do bolo</div>
                                     <div class="cores" id="cores"></div>
                                     <div class="nome-cor" id="nome-cor"></div>
                                 </div>
-                                <div class="grupo">
-                                    <span>Decoração (pode marcar várias)</span>
-                                    <div class="opcoes">
-                                        <label class="opcao"><input type="checkbox" name="deco" value="Morangos"><span>🍓 Morangos</span></label>
-                                        <label class="opcao"><input type="checkbox" name="deco" value="Brigadeiros"><span>🍫 Brigadeiros</span></label>
-                                        <label class="opcao"><input type="checkbox" name="deco" value="Flores"><span>🌸 Flores</span></label>
-                                        <label class="opcao"><input type="checkbox" name="deco" value="Laço"><span>🎀 Laço</span></label>
-                                        <label class="opcao"><input type="checkbox" name="deco" value="Topo com nome" id="deco-topo"><span>✨ Topo com nome</span></label>
+                                <div class="etapa">
+                                    <div class="etapa-titulo"><b>3</b> Decoração <small>pode marcar várias</small></div>
+                                    <div class="decos">
+                                        <label class="deco"><input type="checkbox" name="deco" value="Morangos"><span>Morangos</span></label>
+                                        <label class="deco"><input type="checkbox" name="deco" value="Brigadeiros"><span>Brigadeiros</span></label>
+                                        <label class="deco"><input type="checkbox" name="deco" value="Flores"><span>Flores</span></label>
+                                        <label class="deco"><input type="checkbox" name="deco" value="Laço"><span>Laço de cetim</span></label>
+                                        <label class="deco"><input type="checkbox" name="deco" value="Topo com nome" id="deco-topo"><span>Topo com nome</span></label>
                                     </div>
                                 </div>
-                                <div class="grupo">
-                                    <label class="campo">Nome no topo<input type="text" name="nome_topo" maxlength="14" placeholder="Ex.: Alice" autocomplete="off"></label>
+                                <div class="etapa">
+                                    <label class="campo"><span class="etapa-titulo" style="margin:0"><b>4</b> Nome no topo <small>opcional</small></span><input type="text" name="nome_topo" maxlength="14" placeholder="Ex.: Alice" autocomplete="off"></label>
                                 </div>
                             </div>
-                            <div class="desenho" aria-live="polite">
-                                <div id="desenho-bolo"></div>
-                                <p>Desenho só para ter uma ideia 💗<br>A Juli confirma tamanho e detalhes no WhatsApp.</p>
+                            <div class="desenho">
+                                <div class="desenho-palco" id="desenho-bolo"></div>
+                                <div class="resumo-bolo" id="resumo-bolo" aria-live="polite"></div>
+                                <p>Ilustração para referência. Tamanho, cores e acabamento são confirmados com a Juli.</p>
                             </div>
                         </div>
+                    </fieldset>
                     </fieldset>
                     <label class="campo largo">Tema, sabores ou ideias<textarea name="detalhes" maxlength="600" placeholder="Ex.: tema jardim em tons de lilás, nome Alice, 1 aninho"></textarea></label>
                 </div>
@@ -669,19 +690,21 @@
     // Pedido pronto para o WhatsApp
     /* ---------- Monte seu bolo: opções e desenho ---------- */
     const CORES = [
-        ["Branco", "#fbf7f2"], ["Rosa", "#f4b6cc"], ["Lilás", "#cdb6ea"], ["Azul", "#a9cdef"],
-        ["Verde", "#b8dcb8"], ["Amarelo", "#f6dc8b"], ["Vermelho", "#e0626b"], ["Chocolate", "#7a4b35"]
+        ["Branco", "#faf6f0"], ["Rosa", "#f4b6cc"], ["Lilás", "#cdb6ea"], ["Azul", "#a9cdef"],
+        ["Verde", "#b9dcb9"], ["Amarelo", "#f6dc8b"], ["Vermelho", "#d9535f"], ["Chocolate", "#7a4b35"]
     ];
+    const TAMANHOS = { P: "Pequeno", M: "Médio", G: "Grande" };
     const formBolo = document.getElementById("form-pedido");
     const monte = document.getElementById("monte");
     const caixaCores = document.getElementById("cores");
     const nomeCor = document.getElementById("nome-cor");
     const desenho = document.getElementById("desenho-bolo");
+    const resumo = document.getElementById("resumo-bolo");
     let corEscolhida = CORES[1];
 
     caixaCores.innerHTML = CORES.map(([nome, hex], i) =>
         `<label class="cor" title="${nome}"><input type="radio" name="cor" value="${nome}" data-hex="${hex}"${i === 1 ? " checked" : ""} aria-label="${nome}"><span style="background:${hex}"></span></label>`
-    ).join("") + `<label class="cor-outra" title="Escolher outra cor"><input type="color" id="cor-outra" value="#f6a5c0" aria-label="Outra cor"> outra</label>`;
+    ).join("") + `<label class="cor cor-outra" title="Outra cor"><span></span><input type="color" id="cor-outra" value="#f6a5c0" aria-label="Escolher outra cor"></label>`;
 
     // Clareia (+) ou escurece (−) uma cor
     const tom = (hex, quanto) => {
@@ -690,6 +713,7 @@
         return "#" + [n >> 16, (n >> 8) & 255, n & 255].map(v => canal(v).toString(16).padStart(2, "0")).join("");
     };
     const escapar = texto => texto.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const lista = itens => itens.length < 2 ? itens.join("") : itens.slice(0, -1).join(", ") + " e " + itens[itens.length - 1];
 
     const desenhar = () => {
         const tamanho = formBolo.tamanho.value || "M";
@@ -698,31 +722,53 @@
         const nomeTopo = formBolo.nome_topo.value.trim();
 
         // Andares de baixo para cima: [largura, altura]
-        const andares = { P: [[130, 70]], M: [[170, 88]], G: [[190, 80], [132, 66]] }[tamanho];
+        const andares = { P: [[128, 72]], M: [[168, 90]], G: [[186, 80], [128, 68]] }[tamanho];
         const cx = 150;
-        let base = 232;
-        let svg = `<ellipse cx="${cx}" cy="${base + 8}" rx="118" ry="16" fill="#e9dde3"/><ellipse cx="${cx}" cy="${base + 4}" rx="110" ry="13" fill="#fff" stroke="#e5d3dc"/>`;
-        let topo = null;
+        let base = 226;
 
+        let svg = `<defs>
+            <linearGradient id="g-massa" x1="0" x2="1"><stop offset="0" stop-color="${tom(cor, -0.16)}"/><stop offset=".28" stop-color="${tom(cor, 0.12)}"/><stop offset=".55" stop-color="${cor}"/><stop offset="1" stop-color="${tom(cor, -0.24)}"/></linearGradient>
+            <linearGradient id="g-cobertura" x1="0" x2="1"><stop offset="0" stop-color="${tom(cor, 0.3)}"/><stop offset=".35" stop-color="${tom(cor, 0.62)}"/><stop offset="1" stop-color="${tom(cor, 0.25)}"/></linearGradient>
+            <linearGradient id="g-prato" x1="0" x2="1"><stop offset="0" stop-color="#e6dde1"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#ddd2d7"/></linearGradient>
+            <radialGradient id="g-sombra"><stop offset="0" stop-color="#6e3250" stop-opacity=".22"/><stop offset="1" stop-color="#6e3250" stop-opacity="0"/></radialGradient>
+        </defs>`;
+
+        // Suporte de bolo
+        svg += `<ellipse cx="${cx}" cy="252" rx="120" ry="10" fill="url(#g-sombra)"/>`;
+        svg += `<path d="M${cx - 22} 250 h44 l-8 -14 h-28 Z" fill="url(#g-prato)" stroke="#d6c8ce"/>`;
+        svg += `<ellipse cx="${cx}" cy="${base + 6}" rx="112" ry="13" fill="#d9cdd2"/><ellipse cx="${cx}" cy="${base + 2}" rx="112" ry="13" fill="url(#g-prato)" stroke="#d6c8ce"/>`;
+
+        let topo = null;
         andares.forEach(([w, h], n) => {
             const x = cx - w / 2;
             const y = base - h;
-            const ry = w * 0.1;
-            svg += `<path d="M${x} ${y} v${h} a${w / 2} ${ry} 0 0 0 ${w} 0 v-${h}" fill="${cor}" stroke="${tom(cor, -0.18)}" stroke-width="1.5"/>`;
-            // Cobertura escorrendo
-            const pingos = Math.round(w / 22);
+            const ry = w * 0.095;
+            svg += `<path d="M${x} ${y} v${h} a${w / 2} ${ry} 0 0 0 ${w} 0 v-${h}" fill="url(#g-massa)"/>`;
+            // Cobertura escorrendo (pingos de tamanhos diferentes)
+            const pingos = Math.max(5, Math.round(w / 20));
             let gota = `M${x} ${y}`;
             for (let i = 0; i < pingos; i++) {
-                const px = x + (w / pingos) * (i + 0.5);
-                const fundo = y + 14 + ((i * 37) % 3) * 6;
-                gota += ` L${px - 7} ${y + 6} Q${px - 7} ${fundo} ${px} ${fundo} Q${px + 7} ${fundo} ${px + 7} ${y + 6}`;
+                const passo = w / pingos;
+                const px = x + passo * (i + 0.5);
+                const fundo = y + 10 + [9, 16, 6, 13, 19, 8][i % 6] * (h / 90);
+                gota += ` L${px - passo * 0.32} ${y + 4} C${px - passo * 0.32} ${fundo} ${px + passo * 0.32} ${fundo} ${px + passo * 0.32} ${y + 4}`;
             }
-            svg += `<path d="${gota} L${x + w} ${y} Z" fill="${tom(cor, 0.45)}"/>`;
-            svg += `<ellipse cx="${cx}" cy="${y}" rx="${w / 2}" ry="${ry}" fill="${tom(cor, 0.55)}" stroke="${tom(cor, -0.12)}" stroke-width="1.2"/>`;
+            svg += `<path d="${gota} L${x + w} ${y} Z" fill="url(#g-cobertura)"/>`;
+            svg += `<ellipse cx="${cx}" cy="${y}" rx="${w / 2}" ry="${ry}" fill="${tom(cor, 0.6)}"/>`;
+            svg += `<ellipse cx="${cx - w * 0.12}" cy="${y - ry * 0.2}" rx="${w * 0.22}" ry="${ry * 0.35}" fill="#fff" opacity=".45"/>`;
+            // Brilho vertical
+            svg += `<rect x="${x + w * 0.16}" y="${y + 22}" width="${w * 0.05}" height="${h - 30}" rx="${w * 0.025}" fill="#fff" opacity=".22"/>`;
             if (decos.includes("Laço")) {
-                const fy = y + h * 0.62;
-                svg += `<path d="M${x} ${fy} a${w / 2} ${ry} 0 0 0 ${w} 0 v12 a${w / 2} ${ry} 0 0 1 -${w} 0 Z" fill="#f7c6d9" stroke="#e39ab8"/>`;
-                if (n === 0) svg += `<g fill="#f2a7c4" stroke="#d9759f" stroke-width="1.2"><path d="M${cx} ${fy + ry + 6} l-22 -12 v24 Z"/><path d="M${cx} ${fy + ry + 6} l22 -12 v24 Z"/></g><circle cx="${cx}" cy="${fy + ry + 6}" r="5" fill="#d9759f"/>`;
+                const fy = y + h * 0.66;
+                svg += `<path d="M${x} ${fy} a${w / 2} ${ry} 0 0 0 ${w} 0 v11 a${w / 2} ${ry} 0 0 1 -${w} 0 Z" fill="#f6c3d6"/>`;
+                svg += `<path d="M${x} ${fy + 2} a${w / 2} ${ry} 0 0 0 ${w} 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`;
+                if (n === 0) {
+                    const ly = fy + ry + 6;
+                    svg += `<path d="M${cx} ${ly} C${cx - 10} ${ly - 16} ${cx - 30} ${ly - 12} ${cx - 26} ${ly + 2} C${cx - 24} ${ly + 10} ${cx - 10} ${ly + 6} ${cx} ${ly} Z" fill="#ee9fbe"/>`;
+                    svg += `<path d="M${cx} ${ly} C${cx + 10} ${ly - 16} ${cx + 30} ${ly - 12} ${cx + 26} ${ly + 2} C${cx + 24} ${ly + 10} ${cx + 10} ${ly + 6} ${cx} ${ly} Z" fill="#ee9fbe"/>`;
+                    svg += `<path d="M${cx - 3} ${ly + 2} l-8 20 l6 -3 l3 5 Z M${cx + 3} ${ly + 2} l8 20 l-6 -3 l-3 5 Z" fill="#e48aae"/>`;
+                    svg += `<ellipse cx="${cx}" cy="${ly}" rx="5" ry="5.5" fill="#d9759f"/>`;
+                }
             }
             topo = { y, w, ry };
             base = y;
@@ -733,34 +779,43 @@
         if (decos.includes("Morangos")) enfeites.push("m");
         if (decos.includes("Brigadeiros")) enfeites.push("b");
         if (decos.includes("Flores")) enfeites.push("f");
-        const lugares = 7;
+        const lugares = topo.w > 150 ? 9 : 7;
         for (let i = 0; i < lugares && enfeites.length; i++) {
             const tipo = enfeites[i % enfeites.length];
             const ang = Math.PI * (i / (lugares - 1));
-            const ex = cx - Math.cos(ang) * (topo.w / 2 - 14);
-            const ey = topo.y - Math.sin(ang) * (topo.ry - 4) + 2;
-            if (tipo === "m") svg += `<path d="M${ex} ${ey - 11} q9 2 7 10 q-3 7 -7 9 q-4 -2 -7 -9 q-2 -8 7 -10 Z" fill="#e24a5a"/><path d="M${ex - 5} ${ey - 11} l5 -4 l5 4 Z" fill="#4caf50"/>`;
-            if (tipo === "b") svg += `<circle cx="${ex}" cy="${ey - 4}" r="8" fill="#5a3426"/><g fill="#a5634a"><circle cx="${ex - 3}" cy="${ey - 7}" r="1.2"/><circle cx="${ex + 3}" cy="${ey - 5}" r="1.2"/><circle cx="${ex}" cy="${ey - 1}" r="1.2"/></g>`;
-            if (tipo === "f") svg += `<g fill="#f7a8c4">${[0, 72, 144, 216, 288].map(a => `<circle cx="${ex + Math.cos(a * Math.PI / 180) * 6}" cy="${ey - 5 + Math.sin(a * Math.PI / 180) * 6}" r="5"/>`).join("")}</g><circle cx="${ex}" cy="${ey - 5}" r="3.5" fill="#f6d36b"/>`;
+            const ex = cx - Math.cos(ang) * (topo.w / 2 - 13);
+            const ey = topo.y - Math.sin(ang) * (topo.ry - 3) + 2;
+            if (tipo === "m") svg += `<path d="M${ex} ${ey - 12} c8 0 9 6 7 11 c-2 5 -5 8 -7 9 c-2 -1 -5 -4 -7 -9 c-2 -5 -1 -11 7 -11 Z" fill="#d93a4b"/><path d="M${ex} ${ey - 12} c3 0 5 2 5 4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><path d="M${ex - 6} ${ey - 12} q6 -6 12 0 q-6 -2 -12 0 Z" fill="#3f9b4a"/><g fill="#f6d36b"><circle cx="${ex - 2}" cy="${ey - 5}" r=".9"/><circle cx="${ex + 3}" cy="${ey - 3}" r=".9"/><circle cx="${ex}" cy="${ey + 1}" r=".9"/></g>`;
+            if (tipo === "b") svg += `<circle cx="${ex}" cy="${ey - 4}" r="8.5" fill="#4b2a1e"/><circle cx="${ex - 2.5}" cy="${ey - 7}" r="3" fill="#7a4b35" opacity=".6"/><g fill="#2e1a12"><rect x="${ex - 4}" y="${ey - 9}" width="3" height="1.2" rx=".6"/><rect x="${ex + 2}" y="${ey - 6}" width="3" height="1.2" rx=".6"/><rect x="${ex - 1}" y="${ey - 2}" width="3" height="1.2" rx=".6"/></g>`;
+            if (tipo === "f") svg += `<g fill="#f3a3c1">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="${ex + Math.cos((a - 90) * Math.PI / 180) * 5.5}" cy="${ey - 5 + Math.sin((a - 90) * Math.PI / 180) * 5.5}" rx="4.6" ry="5.4" transform="rotate(${a} ${ex + Math.cos((a - 90) * Math.PI / 180) * 5.5} ${ey - 5 + Math.sin((a - 90) * Math.PI / 180) * 5.5})"/>`).join("")}</g><circle cx="${ex}" cy="${ey - 5}" r="3.2" fill="#f2c94c"/>`;
         }
 
         if (decos.includes("Topo com nome")) {
             const texto = escapar(nomeTopo || "Seu nome");
-            const ty = topo.y - 58;
-            svg += `<g stroke="#c9a24a" stroke-width="2"><line x1="${cx - 30}" y1="${ty + 18}" x2="${cx - 30}" y2="${topo.y}"/><line x1="${cx + 30}" y1="${ty + 18}" x2="${cx + 30}" y2="${topo.y}"/></g>`;
-            svg += `<text x="${cx}" y="${ty + 14}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="34" fill="#c9a24a">${texto}</text>`;
+            const ty = topo.y - 50;
+            svg += `<g stroke="#c49a3c" stroke-width="2" stroke-linecap="round"><line x1="${cx - 26}" y1="${ty + 10}" x2="${cx - 26}" y2="${topo.y + 2}"/><line x1="${cx + 26}" y1="${ty + 10}" x2="${cx + 26}" y2="${topo.y + 2}"/></g>`;
+            svg += `<text x="${cx}" y="${ty + 8}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="36" fill="#c49a3c" stroke="#fff" stroke-width="3" paint-order="stroke">${texto}</text>`;
         }
 
-        desenho.innerHTML = `<svg viewBox="0 0 300 260" role="img" aria-label="Desenho do bolo ${tamanho}, cor ${escapar(corEscolhida[0])}${decos.length ? ", com " + escapar(decos.join(", ")).toLowerCase() : ""}">${svg}</svg>`;
-        nomeCor.textContent = "Cor: " + corEscolhida[0];
+        desenho.innerHTML = `<svg viewBox="0 0 300 262" role="img" aria-label="Desenho do bolo">${svg}</svg>`;
+        nomeCor.textContent = corEscolhida[0];
+
+        const extras = decos.filter(d => d !== "Topo com nome").map(d => d.toLowerCase());
+        resumo.innerHTML = `<strong>Bolo ${tamanho} · ${escapar(TAMANHOS[tamanho])}</strong>` +
+            `Cor ${escapar(corEscolhida[0].toLowerCase())}` +
+            (extras.length ? ` com ${escapar(lista(extras))}` : "") +
+            (decos.includes("Topo com nome") ? `<br>Topo: “${escapar(nomeTopo || "seu nome")}”` : "");
     };
 
     formBolo.addEventListener("input", evento => {
         const alvo = evento.target;
-        if (alvo.name === "cor") corEscolhida = [alvo.value, alvo.dataset.hex];
+        const outra = caixaCores.querySelector(".cor-outra");
+        if (alvo.name === "cor") { corEscolhida = [alvo.value, alvo.dataset.hex]; outra.classList.remove("ativa"); }
         if (alvo.id === "cor-outra") {
-            corEscolhida = ["outra (" + alvo.value + ")", alvo.value];
+            corEscolhida = ["Outra (" + alvo.value.toUpperCase() + ")", alvo.value];
             formBolo.querySelectorAll("input[name=cor]").forEach(c => { c.checked = false; });
+            outra.classList.add("ativa");
+            outra.querySelector("span").style.background = alvo.value;
         }
         // Escreveu o nome: marca "Topo com nome" sozinho
         if (alvo.name === "nome_topo" && alvo.value.trim()) document.getElementById("deco-topo").checked = true;
